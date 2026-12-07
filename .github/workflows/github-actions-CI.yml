@@ -1,7 +1,11 @@
 
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   backend:
@@ -19,15 +23,15 @@ jobs:
 
       - name: Restore dependencies
         run: dotnet restore
-        working-directory: backend/CerealAPI
+        working-directory: CerealBackend
 
       - name: Build backend
         run: dotnet build --no-restore
-        working-directory: backend/CerealAPI
+        working-directory: CerealBackend
 
       - name: Run backend tests
         run: dotnet test --no-build
-        working-directory: backend/CerealAPI
+        working-directory: CerealBackend
 
   frontend:
     name: Build and test frontend
@@ -42,20 +46,20 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-          cache-dependency-path: frontend/package-lock.json
+          cache-dependency-path: CerealFrontend/package-lock.json
 
       - name: Install dependencies
         run: npm ci
-        working-directory: frontend
+        working-directory: CerealFrontend
 
       - name: Run lint
         run: npm run lint
-        working-directory: frontend
+        working-directory: CerealFrontend
 
       - name: Build frontend
         run: npm run build
-        working-directory: frontend
+        working-directory: CerealFrontend
 
       - name: Run frontend tests
         run: npm test -- --run
-        working-directory: frontend
+        working-directory: CerealFrontend
