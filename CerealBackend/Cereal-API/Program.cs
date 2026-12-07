@@ -1,10 +1,20 @@
+using Cereal_API.src.database;
+using Cereal_API.src.repositories;
+using Cereal_API.src.repositories.Interfaces;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.AddSingleton<DatabaseConnection>();
+
+builder.Services.AddScoped<ICerealRepository, CerealRepository>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
@@ -12,6 +22,8 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseHttpsRedirection();
@@ -19,5 +31,26 @@ app.UseHttpsRedirection();
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapGet("/api/health/database", async (DatabaseConnection database) =>
+{
+    try
+    {
+        var isConnected = await database.TestConnectionAsync();
+
+        return Results.Ok(new
+        {
+            Status = "Connected",
+            Database = "CerealDatabase"
+        });
+    }
+    catch (Exception ex)
+    {
+        return Results.Problem(
+            title: "Database connection failed",
+            detail: ex.Message,
+            statusCode: 503);
+    }
+});
 
 app.Run();

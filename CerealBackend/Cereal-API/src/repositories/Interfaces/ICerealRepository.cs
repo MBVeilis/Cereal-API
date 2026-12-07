@@ -1,0 +1,13 @@
+﻿using Cereal_API.src.models;
+
+namespace Cereal_API.src.repositories.Interfaces
+{
+    public interface ICerealRepository
+    {
+        Task<IEnumerable<Cereal>> GetAllAsync();
+        Task<Cereal?> GetByIdAsync(int id);
+        Task<int> CreateAsync(Cereal cereal);
+        Task<bool> UpdateAsync(int id, Cereal cereal);
+        Task<bool> DeleteAsync(int id);
+    }
+}
