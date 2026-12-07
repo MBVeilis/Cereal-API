@@ -1,2 +1,0 @@
-Lav frontend i nuværende mappe:
-npm create vite@latest . -- --template react-ts
