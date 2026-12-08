@@ -1,4 +1,5 @@
 using Cereal_API.src.database;
+using Cereal_API.src.parsers;
 using Cereal_API.src.repositories;
 using Cereal_API.src.repositories.Interfaces;
 
@@ -32,6 +33,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+// Test Connection to the database and return a health check response.
 app.MapGet("/api/health/database", async (DatabaseConnection database) =>
 {
     try
@@ -52,5 +54,21 @@ app.MapGet("/api/health/database", async (DatabaseConnection database) =>
             statusCode: 503);
     }
 });
+
+// Test parser
+var parser = new CerealParser();
+
+var filePath = Path.Combine(builder.Environment.ContentRootPath, "cereal.csv");
+
+var cereals = parser.Parse(filePath);
+
+Console.WriteLine($"Parsed cereals: {cereals.Count}");
+
+foreach (var cereal in cereals.Take(5))
+{
+    Console.WriteLine(
+        $"{cereal.Name} | Calories: {cereal.Calories} | Rating: {cereal.Rating}"
+    );
+}
 
 app.Run();

@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Cereal-API-Test/Cereal-API-Test.csproj" Id="29f4ee16-33ad-4d7d-9147-bed60ea4584f" />
   <Project Path="Cereal-API/Cereal-API.csproj" />
 </Solution>
