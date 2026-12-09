@@ -1,22 +1,100 @@
 using Microsoft.AspNetCore.Mvc;
+using Cereal_API.src.models;
+using Cereal_API.src.services.Interfaces;
 
-namespace Cereal_API.src.controllers
+namespace Cereal_API.src.controllers;
+
+[ApiController]
+[Route("api/cereals")]
+public class CerealController(ICerealService service) : ControllerBase
 {
-    [ApiController]
-    [Route("api/cereals")]
-    public class CerealController : ControllerBase
+    // GET: api/cereals
+    // GET: api/cereals?fat=0&type=C
+    [HttpGet]
+    public async Task<IActionResult> GetCereals([FromQuery] CerealFilter filter)
     {
-        [HttpGet]
-        public IActionResult GetCereals()
+        try
         {
-            try
-            {
-                return Ok(new { message = "Cereal API is running!" });
-            }
-            catch(Exception ex)
-            {
-                return NotFound(ex.Message);
-            }
+            var cereals = await service.GetAllAsync(filter);
+
+            return Ok(cereals);
         }
+        catch(Exception ex)
+        {
+            return NotFound(ex.Message);
+        }
+    }
+
+    // GET: api/cereals/1
+    [HttpGet("{id}")]
+    public async Task<IActionResult> GetCerealById(int id)
+    {
+        var cereal = await service.GetByIdAsync(id);
+
+        if (cereal == null)
+        {
+            return NotFound(new
+            {
+                message = $"Cereal with ID {id} was not found."
+            });
+        }
+
+        return Ok(cereal);
+    }
+
+    // POST: api/cereals
+    [HttpPost]
+    public async Task<IActionResult> SaveCereal([FromBody] Cereal cereal)
+    {
+        if (cereal.Id < 0)
+        {
+            return BadRequest(new
+            {
+                message = "ID cannot be negative."
+            });
+        }
+
+        // Existing ID: Update the existing cereal.
+        if (cereal.Id > 0)
+        {
+            var existingCereal = await service.GetByIdAsync(cereal.Id);
+
+            if (existingCereal == null)
+            {
+                return BadRequest(new
+                {
+                    message = "You cannot choose an ID for a new cereal. " +
+                              "Send the request without an ID to create a new cereal."
+                });
+            }
+
+            await service.UpdateAsync(cereal.Id, cereal);
+
+            return Ok(cereal);
+        }
+
+        // No ID: Create a new cereal.
+        var newId = await service.CreateAsync(cereal);
+
+        cereal.Id = newId;
+
+        return CreatedAtAction(nameof(GetCerealById), new { id = newId }, cereal);
+    }
+
+    // DELETE: api/cereals/1
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeleteCereal(int id)
+    {
+        var deleted = await service.DeleteAsync(id);
+
+        if (!deleted)
+        {
+            return NotFound(new
+            {
+                message = $"Cereal with ID {id} was not found."
+            });
+        }
+
+        return NoContent();
     }
 }
