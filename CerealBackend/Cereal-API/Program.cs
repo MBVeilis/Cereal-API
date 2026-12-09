@@ -2,6 +2,8 @@ using Cereal_API.src.database;
 using Cereal_API.src.parsers;
 using Cereal_API.src.repositories;
 using Cereal_API.src.repositories.Interfaces;
+using Cereal_API.src.services;
+using Cereal_API.src.services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSingleton<DatabaseConnection>();
 
 builder.Services.AddScoped<ICerealRepository, CerealRepository>();
+builder.Services.AddScoped<ICerealService, CerealService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
