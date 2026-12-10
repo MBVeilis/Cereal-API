@@ -9,5 +9,6 @@ namespace Cereal_API.src.repositories.Interfaces
         Task<int> CreateAsync(Cereal cereal);
         Task<bool> UpdateAsync(int id, Cereal cereal);
         Task<bool> DeleteAsync(int id);
+        Task<int> ImportIfEmptyAsync(IEnumerable<Cereal> cereals);
     }
 }

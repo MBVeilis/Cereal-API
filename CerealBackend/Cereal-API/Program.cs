@@ -10,8 +10,11 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddSingleton<DatabaseConnection>();
 
+builder.Services.AddScoped<CerealParser>();
+
 builder.Services.AddScoped<ICerealRepository, CerealRepository>();
 builder.Services.AddScoped<ICerealService, CerealService>();
+builder.Services.AddScoped<ICerealImportService, CerealImportService>();
 
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
@@ -58,7 +61,7 @@ app.MapGet("/api/health/database", async (DatabaseConnection database) =>
     }
 });
 
-// Test parser
+/* Test parser
 var parser = new CerealParser();
 
 var filePath = Path.Combine(builder.Environment.ContentRootPath, "cereal.csv");
@@ -73,5 +76,6 @@ foreach (var cereal in cereals.Take(5))
         $"{cereal.Name} | Calories: {cereal.Calories} | Rating: {cereal.Rating}"
     );
 }
+*/
 
 app.Run();
