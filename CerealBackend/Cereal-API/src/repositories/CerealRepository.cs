@@ -216,6 +216,64 @@ public class CerealRepository(DatabaseConnection database) : ICerealRepository
         return affectedRows > 0;
     }
 
+    public async Task<int> ImportIfEmptyAsync(IEnumerable<Cereal> cereals)
+    {
+        var cerealList = cereals.ToList();
+
+        await using var connection = database.CreateConnection();
+        await connection.OpenAsync();
+
+        await using var transaction = await connection.BeginTransactionAsync();
+
+        // Prevent simultaneous imports.
+        await using var lockCommand = new NpgsqlCommand(
+            "LOCK TABLE cereals IN EXCLUSIVE MODE",
+            connection,
+            transaction);
+        await lockCommand.ExecuteNonQueryAsync();
+
+        // Check whether the table already contains data.
+        await using var countCommand = new NpgsqlCommand(
+            "SELECT COUNT(*) FROM cereals",
+            connection,
+            transaction);
+        var count = Convert.ToInt64(await countCommand.ExecuteScalarAsync());
+
+        if (count > 0)
+            throw new InvalidOperationException("Import cancelled. The cereals table already contains data.");
+
+        const string sql = """
+            INSERT INTO cereals
+            (
+                name, mfr, type, calories, protein, fat, sodium,
+                fiber, carbo, sugars, potass, vitamins, shelf,
+                weight, cups, rating
+            )
+            VALUES
+            (
+                @name, @mfr, @type, @calories, @protein, @fat, @sodium,
+                @fiber, @carbo, @sugars, @potass, @vitamins, @shelf,
+                @weight, @cups, @rating
+            );
+            """;
+
+        foreach (var cereal in cerealList)
+        {
+            await using var command = new NpgsqlCommand(
+                sql,
+                connection,
+                transaction);
+
+            AddCerealParameters(command, cereal);
+
+            await command.ExecuteNonQueryAsync();
+        }
+
+        await transaction.CommitAsync();
+
+        return cerealList.Count;
+    }
+
     private static void AddCerealParameters(
         NpgsqlCommand command,
         Cereal cereal)

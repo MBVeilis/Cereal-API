@@ -6,7 +6,9 @@ namespace Cereal_API.src.controllers;
 
 [ApiController]
 [Route("api/cereals")]
-public class CerealController(ICerealService service) : ControllerBase
+public class CerealController(
+    ICerealService service,
+    ICerealImportService importService) : ControllerBase
 {
     // GET: api/cereals
     // GET: api/cereals?fat=0&type=C
@@ -79,6 +81,29 @@ public class CerealController(ICerealService service) : ControllerBase
         cereal.Id = newId;
 
         return CreatedAtAction(nameof(GetCerealById), new { id = newId }, cereal);
+    }
+
+    // POST: api/cereals/import
+    [HttpPost("import")]
+    public async Task<IActionResult> ImportCereals()
+    {
+        try
+        {
+            var importedCount = await importService.ImportAsync();
+
+            return Ok(new
+            {
+                message = "CSV import completed successfully.",
+                imported = importedCount
+            });
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new
+            {
+                message = ex.Message
+            });
+        }
     }
 
     // DELETE: api/cereals/1
