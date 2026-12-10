@@ -1,8 +1,5 @@
 ﻿using Cereal_API.src.models;
 using Cereal_API.src.services.Interfaces;
-
-using Cereal_API.src.models;
-using Cereal_API.src.services.Interfaces;
 using Cereal_API.src.repositories.Interfaces;
 
 namespace Cereal_API.src.services;

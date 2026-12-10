@@ -21,9 +21,12 @@ public class CerealController(
 
             return Ok(cereals);
         }
-        catch(Exception ex)
+        catch(ArgumentException ex)
         {
-            return NotFound(ex.Message);
+            return BadRequest(new
+            {
+                message = ex.Message
+            });
         }
     }
 
