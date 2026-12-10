@@ -18,6 +18,7 @@ public class CerealRepository(DatabaseConnection database) : ICerealRepository
         command.Connection = connection;
 
         // Apply filters to the query.
+        // Category filters
         if (!string.IsNullOrWhiteSpace(filter.Type))
         {
             conditions.Add("type = @type");
@@ -30,36 +31,47 @@ public class CerealRepository(DatabaseConnection database) : ICerealRepository
             command.Parameters.AddWithValue("@mfr", filter.Mfr);
         }
 
-        if (filter.Fat.HasValue)
-        {
-            conditions.Add("fat = @fat");
-            command.Parameters.AddWithValue("@fat", filter.Fat.Value);
-        }
+        // Numeric filters
+        AddNumericFilter(conditions, command, "calories", "calories",
+            filter.Calories, filter.CaloriesOperator);
 
-        if (filter.Calories.HasValue)
-        {
-            conditions.Add("calories = @calories");
-            command.Parameters.AddWithValue("@calories", filter.Calories.Value);
-        }
+        AddNumericFilter(conditions, command, "protein", "protein",
+            filter.Protein, filter.ProteinOperator);
 
-        if (filter.Protein.HasValue)
-        {
-            conditions.Add("protein = @protein");
-            command.Parameters.AddWithValue("@protein", filter.Protein.Value);
-        }
+        AddNumericFilter(conditions, command, "fat", "fat",
+        filter.Fat, filter.FatOperator);
 
-        if (filter.Sodium.HasValue)
-        {
-            conditions.Add("sodium = @sodium");
-            command.Parameters.AddWithValue("@sodium", filter.Sodium.Value);
-        }
+        AddNumericFilter(conditions, command, "sodium", "sodium",
+            filter.Sodium, filter.SodiumOperator);
 
-        if (filter.Sugars.HasValue)
-        {
-            conditions.Add("sugars = @sugars");
-            command.Parameters.AddWithValue("@sugars", filter.Sugars.Value);
-        }
+        AddNumericFilter(conditions, command, "sugars", "sugars",
+            filter.Sugars, filter.SugarsOperator);
 
+        AddNumericFilter(conditions, command, "potass", "potass",
+            filter.Potass, filter.PotassOperator);
+
+        AddNumericFilter(conditions, command, "vitamins", "vitamins",
+            filter.Vitamins, filter.VitaminsOperator);
+
+        AddNumericFilter(conditions, command, "shelf", "shelf",
+            filter.Shelf, filter.ShelfOperator);
+
+        AddNumericFilter(conditions, command, "fiber", "fiber",
+            filter.Fiber, filter.FiberOperator);
+
+        AddNumericFilter(conditions, command, "carbo", "carbo",
+            filter.Carbo, filter.CarboOperator);
+
+        AddNumericFilter(conditions, command, "weight", "weight",
+            filter.Weight, filter.WeightOperator);
+
+        AddNumericFilter(conditions, command, "cups", "cups",
+            filter.Cups, filter.CupsOperator);
+
+        AddNumericFilter(conditions, command, "rating", "rating",
+            filter.Rating, filter.RatingOperator);
+
+        // Rating range filters
         if (filter.MinRating.HasValue)
         {
             conditions.Add("rating >= @minRating");
@@ -73,35 +85,39 @@ public class CerealRepository(DatabaseConnection database) : ICerealRepository
         }
 
         // Build WHERE clause.
-        var sql = "SELECT * FROM cereals";
-
-        if (conditions.Count > 0)
-        {
-            sql += " WHERE " + string.Join(" AND ", conditions);
-        }
+        var whereClause = conditions.Count > 0
+            ? "WHERE " + string.Join(" AND ", conditions)
+            : string.Empty;
 
         // Only allow known column names for sorting.
-        var sortColumns = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        var allowedSortColumns = new[]
         {
-            ["name"] = "name",
-            ["calories"] = "calories",
-            ["fat"] = "fat",
-            ["protein"] = "protein",
-            ["rating"] = "rating",
-            ["sugars"] = "sugars"
+            "name", "mfr", "type", "calories", "protein", "fat",
+            "sodium", "fiber", "carbo", "sugars", "potass",
+            "vitamins", "shelf", "weight", "cups", "rating"
         };
 
-        if (!string.IsNullOrWhiteSpace(filter.SortBy) &&
-            sortColumns.TryGetValue(filter.SortBy, out var sortColumn))
-        {
-            var direction = filter.SortDirection?.ToUpperInvariant() == "DESC"
-                ? "DESC"
-                : "ASC";
+        var sortBy = string.IsNullOrWhiteSpace(filter.SortBy)
+            ? "name"
+            : filter.SortBy.ToLowerInvariant();
 
-            sql += $" ORDER BY {sortColumn} {direction}";
+        if (!allowedSortColumns.Contains(sortBy))
+        {
+            throw new ArgumentException($"Sorting by '{filter.SortBy}' is not supported.");
         }
 
-        command.CommandText = sql;
+        var sortDirection = string.IsNullOrWhiteSpace(filter.SortDirection)
+            ? "ASC"
+            : filter.SortDirection.ToUpperInvariant();
+
+        if (sortDirection != "ASC" && sortDirection != "DESC")
+        {
+            throw new ArgumentException("SortDirection must be either 'ASC' or 'DESC'.");
+        }
+
+        command.CommandText = $"""
+            SELECT * FROM cereals {whereClause} ORDER BY {sortBy} {sortDirection};
+            """;
 
         var cereals = new List<Cereal>();
 
@@ -318,5 +334,36 @@ public class CerealRepository(DatabaseConnection database) : ICerealRepository
             Cups = Convert.ToDecimal(reader["cups"]),
             Rating = Convert.ToDecimal(reader["rating"])
         };
+    }
+
+    private static void AddNumericFilter(
+    List<string> conditions,
+    NpgsqlCommand command,
+    string column,
+    string parameterName,
+    object? value,
+    string? operatorValue)
+    {
+        if (value == null)
+        {
+            return;
+        }
+
+        var sqlOperator = operatorValue?.Trim().ToLowerInvariant() switch
+        {
+            null or "" or "eq" or "=" => "=",
+            "neq" or "!=" or "<>" => "<>",
+            "gt" or ">" => ">",
+            "lt" or "<" => "<",
+            "gte" or ">=" => ">=",
+            "lte" or "<=" => "<=",
+
+            _ => throw new ArgumentException(
+                $"Operator '{operatorValue}' is not supported. " +
+                "Use =, !=, >, <, >= or <=.")
+        };
+
+        conditions.Add($"{column} {sqlOperator} @{parameterName}");
+        command.Parameters.AddWithValue(parameterName, value);
     }
 }
