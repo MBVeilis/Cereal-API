@@ -1,4 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+
 using Cereal_API.src.models;
 using Cereal_API.src.services.Interfaces;
 
@@ -12,6 +14,7 @@ public class CerealController(
 {
     // GET: api/cereals
     // GET: api/cereals?fat=0&type=C
+    [AllowAnonymous]
     [HttpGet]
     public async Task<IActionResult> GetCereals([FromQuery] CerealFilter filter)
     {
@@ -31,6 +34,7 @@ public class CerealController(
     }
 
     // GET: api/cereals/1
+    [AllowAnonymous]
     [HttpGet("{id}")]
     public async Task<IActionResult> GetCerealById(int id)
     {
@@ -48,6 +52,7 @@ public class CerealController(
     }
 
     // POST: api/cereals
+    [Authorize]
     [HttpPost]
     public async Task<IActionResult> SaveCereal([FromBody] Cereal cereal)
     {
@@ -87,6 +92,7 @@ public class CerealController(
     }
 
     // POST: api/cereals/import
+    [Authorize]
     [HttpPost("import")]
     public async Task<IActionResult> ImportCereals()
     {
@@ -110,6 +116,7 @@ public class CerealController(
     }
 
     // DELETE: api/cereals/1
+    [Authorize]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteCereal(int id)
     {
