@@ -48,7 +48,7 @@ jobs:
 
       - name: Set up test database schema
         run: |
-          psql -h localhost -U postgres -d CerealDatabase_Test -f Cereal-API/Database/DatabaseSetup.sql
+          psql -h localhost -U postgres -d CerealDatabase_Test -f Cereal-API/src/database/DatabaseSetup.sql
         working-directory: CerealBackend
         env:
           PGPASSWORD: postgres
