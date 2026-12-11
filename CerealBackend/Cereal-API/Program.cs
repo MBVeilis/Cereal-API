@@ -31,6 +31,7 @@ builder.Services.AddScoped<CerealParser>();
 builder.Services.AddScoped<ICerealRepository, CerealRepository>();
 builder.Services.AddScoped<ICerealService, CerealService>();
 builder.Services.AddScoped<ICerealImportService, CerealImportService>();
+builder.Services.AddScoped<ICerealImageService, CerealImageService>();
 
 // Configure JWT authentication.
 builder.Services
@@ -94,6 +95,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Serves the pictures as static files under wwwroot.
+app.UseStaticFiles();
 
 // Authentication must run before Authorization.
 app.UseAuthentication();

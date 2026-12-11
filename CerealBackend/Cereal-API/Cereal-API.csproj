@@ -27,5 +27,85 @@
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 		</None>
 	</ItemGroup>
+
+	<ItemGroup>
+	  <None Include="wwwroot\Cereal Pictures\100%25Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\100%25NaturalBran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\All-Bran with Extra Fiber.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\All-Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Almond Delight.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Apple Cinnamon Cheerios.png" />
+	  <None Include="wwwroot\Cereal Pictures\Apple Jacks.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Basic 4.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Bran Chex.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Bran Flakes.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Cap%27n%27Crunch.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Cheerios.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Cinnamon Toast Crunch.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Clusters.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Cocoa Puffs.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Corn Chex.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Corn Flakes.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Corn Pops.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Count Chocula.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Cracklin%27 Oat Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Cream of Wheat %28Quick%29.png" />
+	  <None Include="wwwroot\Cereal Pictures\Crispix.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Crispy Wheat &amp; Raisins.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Double Chex.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Froot Loops.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Frosted Flakes.png" />
+	  <None Include="wwwroot\Cereal Pictures\Frosted Mini-Wheats.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Fruit &amp; Fibre Dates, Walnuts, and Oats.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Fruitful Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Fruity Pebbles.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Golden Crisp.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Golden Grahams.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Grape Nuts Flakes.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Grape-Nuts.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Great Grains Pecan.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Honey Graham Ohs.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Honey nut Cheerios.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Honey-comb.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Just Right Crunchy Nuggets.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Just Right Fruit &amp; Nut.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Kix.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Life.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Lucky Charms.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Maypo.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Muesli Raisins, Dates, &amp; Almons.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Muesli Raisins, Peaches, &amp; Pecans.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Mueslix Crispy Blend.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Multi-Grain Cheerios.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Nut&amp;Honey Crunch.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Nutri-Grain Almond-Raisin.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Nutri-Grain Wheat.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Oatmeal Raisin Crisp.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Post Nat, Raisin Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Product 19.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Puffed Rice.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Puffed Wheat.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Quaker Oat Squares.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Quaker Oatmeal.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Raisin Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Raisin Nut Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Raisin Squares.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Rice Chex.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Rice Krispies.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Shredded Wheat spoon size.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Shredded Wheat%27n%27Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Shredded Wheat.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Smacks.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Special K.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Strawberry Fruit Wheats.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Total Corn Flakes.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Total Raisin Bran.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Total Whole Grain.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Triples.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Trix.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Wheat Chex.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Wheaties Honey Gold.jpg" />
+	  <None Include="wwwroot\Cereal Pictures\Wheaties.jpg" />
+	</ItemGroup>
 	
 </Project>

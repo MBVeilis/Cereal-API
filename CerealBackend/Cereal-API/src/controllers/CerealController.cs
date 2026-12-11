@@ -10,7 +10,8 @@ namespace Cereal_API.src.controllers;
 [Route("api/cereals")]
 public class CerealController(
     ICerealService service,
-    ICerealImportService importService) : ControllerBase
+    ICerealImportService importService,
+    ICerealImageService imageService) : ControllerBase
 {
     // GET: api/cereals
     // GET: api/cereals?fat=0&type=C
@@ -49,6 +50,44 @@ public class CerealController(
         }
 
         return Ok(cereal);
+    }
+
+    // GET: api/cereals/{id}/image
+    [AllowAnonymous]
+    [HttpGet("{id}/image")]
+    public async Task<IActionResult> GetCerealImage(int id)
+    {
+        var cereal = await service.GetByIdAsync(id);
+
+        if (cereal == null)
+        {
+            return NotFound(new
+            {
+                message = $"Cereal with ID {id} was not found."
+            });
+        }
+
+        var imagePath = imageService.GetImagePath(cereal.Mfr);
+
+        //var imagePath = imageService.GetImagePath(cereal.Name); // <- for specific pictures.
+
+        if (imagePath == null || !System.IO.File.Exists(imagePath))
+        {
+            return NotFound(new
+            {
+                message = "No image found for this cereal manufacturer."
+            });
+        }
+
+        var contentType = Path.GetExtension(imagePath).ToLowerInvariant() switch
+        {
+            ".jpg" or ".jpeg" => "image/jpeg",
+            ".png" => "image/png",
+            ".webp" => "image/webp",
+            _ => "application/octet-stream"
+        };
+
+        return PhysicalFile(imagePath, contentType);
     }
 
     // POST: api/cereals
