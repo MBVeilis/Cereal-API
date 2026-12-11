@@ -8,6 +8,26 @@ jobs:
     name: Build and test backend
     runs-on: ubuntu-latest
 
+    # Temporary PostgreSQL database for integration tests
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: CerealDatabase_Test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d CerealDatabase_Test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    # Override the local User Secrets connection string in CI
+    env:
+      ConnectionStrings__CerealDatabase: "Host=localhost;Port=5432;Database=CerealDatabase_Test;Username=postgres;Password=postgres"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -21,12 +41,24 @@ jobs:
         run: dotnet restore
         working-directory: CerealBackend
 
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Set up test database schema
+        run: |
+          psql -h localhost -U postgres -d CerealDatabase_Test -f Cereal-API/src/database/DatabaseSetup.sql
+        working-directory: CerealBackend
+        env:
+          PGPASSWORD: postgres
+
       - name: Build backend
-        run: dotnet build --no-restore
+        run: dotnet build --no-restore --configuration Release
         working-directory: CerealBackend
 
       - name: Run backend tests
-        run: dotnet test --no-build
+        run: dotnet test --no-build --configuration Release
         working-directory: CerealBackend
 
   frontend:
@@ -56,6 +88,7 @@ jobs:
         run: npm run build
         working-directory: CerealFrontend
 
-#      - name: Run frontend tests
-#        run: npm test -- --run
-#        working-directory: CerealFrontend
+      # Enable this when frontend tests have been implemented
+      # - name: Run frontend tests
+      #   run: npm test -- --run
+      #   working-directory: CerealFrontend
