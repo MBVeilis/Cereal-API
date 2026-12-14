@@ -161,8 +161,17 @@ Cereal-API/
 ├── Cereal-API-Test/
 │   ├── Tests/
 │   │   └── Repositories/
-│   │       ├── RepositoryTestBase.cs
-│   │       └── CerealRepositoryTests.cs
+│   │   |   ├── RepositoryTestBase.cs
+│   │   |   └── CerealRepositoryTests.cs
+|   |   |
+|   |   ├── AuthControllerTests.cs
+|   |   ├── CerealControllerTests.cs
+|   |   ├── CerealImageServiceTests.cs
+|   |   ├── CerealImportServiceTests.cs
+|   |   ├── CerealParserTests.cs
+|   |   └── CerealServiceTests.cs
+|   |
+|   ├── cereal.csv   
 │   ├── MSTestSettings.cs
 │   └── Cereal-API-Test.csproj
 │
