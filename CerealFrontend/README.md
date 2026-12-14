@@ -16,9 +16,13 @@ Guest mode only uses the public cereal list/filter, detail, image, and database-
 
 Styles are colocated with their UI components under `src/components/` and `src/features/`; `src/App.css` contains only the page-level layout.
 
+Vitest uses jsdom and React Testing Library. Component tests live beside their components as `*.test.tsx` files.
+
 ## Available scripts
 
 - `npm run dev` — start the Vite development server
 - `npm run build` — type-check and create a production build
 - `npm run lint` — run ESLint
+- `npm test` — run the test suite once
+- `npm run test:watch` — run tests in watch mode
 - `npm run preview` — preview the production build
