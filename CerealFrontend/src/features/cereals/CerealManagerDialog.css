@@ -1,0 +1,94 @@
+.modal--manager {
+  width: min(100%, 990px);
+}
+
+.manager-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  color: #7e8379;
+  font-size: 11px;
+}
+
+.manager-toolbar > div {
+  display: flex;
+  gap: 9px;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  padding: 12px 13px;
+  color: #777e74;
+  background: #f6f3eb;
+  font-size: 9px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+td {
+  padding: 12px 13px;
+  border-top: 1px solid #efebe1;
+  color: #657067;
+}
+
+.table-cereal-name {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  font-weight: 700;
+}
+
+.table-cereal-name:hover {
+  text-decoration: underline;
+}
+
+.table-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.table-actions button {
+  padding: 0;
+  border: 0;
+  color: var(--green);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.table-actions .delete-action {
+  color: #b05744;
+}
+
+@media (max-width: 600px) {
+  .manager-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .manager-toolbar > div {
+    width: 100%;
+  }
+
+  .manager-toolbar .button {
+    flex: 1;
+    padding: 0 8px;
+    font-size: 10px;
+  }
+}

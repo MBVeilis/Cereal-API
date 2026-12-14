@@ -1,0 +1,125 @@
+.eyebrow {
+  color: #82867b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.button--outline {
+  border-color: #d8d5ca;
+  color: var(--ink);
+  background: transparent;
+}
+
+.button--outline:hover:not(:disabled) {
+  background: #f0ece1;
+}
+
+.button--primary {
+  color: white;
+  background: var(--green);
+}
+
+.button--primary:hover:not(:disabled) {
+  background: var(--green-dark);
+}
+
+.button--dark {
+  color: white;
+  background: #293b34;
+}
+
+.button--dark:hover:not(:disabled) {
+  background: var(--green);
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+  color: #737b72;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.login-form input {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 0 11px;
+  border: 1px solid #e6e1d6;
+  border-radius: 4px;
+  outline: none;
+  color: #34443c;
+  background: #fffefa;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.field input:focus,
+.field select:focus,
+.login-form input:focus {
+  border-color: #7d9c7d;
+  box-shadow: 0 0 0 3px #7d9c7d1c;
+}
+
+.field input::placeholder,
+.login-form input::placeholder {
+  color: #afb0a8;
+}
+
+.alert,
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding: 12px 15px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.alert {
+  color: #8d3c2c;
+  background: #f9e9e3;
+}
+
+.notice {
+  color: #326344;
+  background: #e9f1e7;
+}
+
+.alert button,
+.notice button {
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-size: 19px;
+}
+
+.form-error {
+  margin: 13px 0 0;
+  color: #a3402f;
+  font-size: 11px;
+}

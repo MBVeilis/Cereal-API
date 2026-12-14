@@ -1,0 +1,75 @@
+.modal-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #18251f87;
+  backdrop-filter: blur(3px);
+}
+
+.modal-backdrop--front {
+  z-index: 30;
+}
+
+.modal {
+  position: relative;
+  width: min(100%, 980px);
+  max-height: min(88vh, 900px);
+  padding: 28px;
+  overflow: auto;
+  border-radius: 9px;
+  background: var(--paper);
+  box-shadow: 0 25px 80px #111a1640;
+}
+
+.modal-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.modal-heading h2 {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+  letter-spacing: -0.8px;
+}
+
+.close-button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: #687267;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.close-button:hover {
+  color: var(--ink);
+  background: #f1eee5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 23px;
+}
+
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal {
+    max-height: 94vh;
+    padding: 20px 15px;
+  }
+}

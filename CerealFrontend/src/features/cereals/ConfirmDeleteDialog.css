@@ -1,0 +1,69 @@
+.modal-backdrop--confirm {
+  z-index: 40;
+}
+
+.modal--confirmation {
+  width: min(100%, 440px);
+  padding: 34px;
+  text-align: center;
+}
+
+.confirmation-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 15px;
+  place-items: center;
+  border-radius: 50%;
+  color: #a64e3c;
+  background: #f7e9e3;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.modal--confirmation h2 {
+  margin: 0;
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 25px;
+}
+
+.modal--confirmation > p {
+  margin: 12px 0 0;
+  color: #757c72;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.modal--confirmation > p strong {
+  color: var(--ink);
+}
+
+.modal--confirmation .modal-actions {
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.button.button--danger {
+  color: white;
+  background: #a64e3c;
+}
+
+.button.button--danger:hover:not(:disabled) {
+  background: #843b2e;
+}
+
+@media (max-width: 600px) {
+  .modal--confirmation {
+    padding: 28px 20px;
+  }
+
+  .modal--confirmation .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal--confirmation .modal-actions .button {
+    width: 100%;
+  }
+}

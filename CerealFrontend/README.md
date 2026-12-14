@@ -1,75 +1,24 @@
-# React + TypeScript + Vite
+# Cereal Shelf
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React + TypeScript frontend for the Cereal API. Browse the cereal shelf without signing in, or log in with the backend's JWT credentials to manage cereals.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Start the backend using its `https` launch profile (default: `https://localhost:7260`).
+2. From this folder, run `npm install` once and then `npm run dev`.
+3. Sign in with the username and password configured in the backend's `Jwt` user-secrets.
 
-## React Compiler
+The Vite development server proxies `/api` requests to `https://localhost:7260`, avoiding the backend's HTTP-to-HTTPS redirect and browser CORS errors. The local development certificate is accepted by the proxy. To use a different backend address, set `VITE_API_PROXY_TARGET` before starting Vite.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+For a deployed frontend, set `VITE_API_BASE_URL` to the backend API base URL (for example, `https://api.example.com/api`) when building. The API must allow the deployed frontend's origin.
 
-## Expanding the ESLint configuration
+Guest mode only uses the public cereal list/filter, detail, image, and database-health endpoints. Signing in enables create/update, delete, and CSV import. Credentials are sent to the backend for validation and are not stored in the frontend; JWTs are kept in tab-scoped `sessionStorage`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Styles are colocated with their UI components under `src/components/` and `src/features/`; `src/App.css` contains only the page-level layout.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Available scripts
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+- `npm run dev` — start the Vite development server
+- `npm run build` — type-check and create a production build
+- `npm run lint` — run ESLint
+- `npm run preview` — preview the production build
