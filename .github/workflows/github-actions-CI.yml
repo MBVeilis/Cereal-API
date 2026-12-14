@@ -83,7 +83,6 @@ jobs:
         run: npm run build
         working-directory: CerealFrontend
 
-      # Enable this when frontend tests have been implemented
-      # - name: Run frontend tests
-      #   run: npm test -- --run
-      #   working-directory: CerealFrontend
+      - name: Run frontend tests
+        run: npm test
+        working-directory: CerealFrontend
