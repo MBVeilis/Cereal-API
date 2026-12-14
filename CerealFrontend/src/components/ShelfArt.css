@@ -1,0 +1,262 @@
+.shelf-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.shelf-scene--hero {
+  background: #f0e9d8;
+}
+
+.shelf-row {
+  position: absolute;
+  right: 8%;
+  left: 8%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+}
+
+.shelf-scene--hero .shelf-row--top {
+  top: 15%;
+  height: 132px;
+}
+
+.shelf-scene--hero .shelf-row--bottom {
+  top: 56%;
+  height: 110px;
+}
+
+.shelf-plank {
+  position: absolute;
+  right: 5%;
+  left: 5%;
+  height: 15px;
+  border: 1px solid #a87b4c;
+  border-radius: 2px;
+  background: linear-gradient(#d7b17e, #b88753);
+  box-shadow: 0 8px 14px #6950333d;
+}
+
+.shelf-scene--hero .shelf-plank--top {
+  top: 42%;
+}
+
+.shelf-scene--hero .shelf-plank--bottom {
+  top: 79%;
+  height: 18px;
+}
+
+.shelf-box {
+  position: relative;
+  display: flex;
+  width: clamp(52px, 7vw, 86px);
+  height: 112px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ffffff75;
+  border-radius: 4px 4px 2px 2px;
+  box-shadow: inset 0 0 0 4px #ffffff2b, 0 5px 11px #4c422a22;
+}
+
+.shelf-scene--hero .shelf-row--bottom .shelf-box {
+  height: 104px;
+}
+
+.shelf-box::before {
+  position: absolute;
+  top: 15%;
+  width: 30px;
+  height: 25px;
+  border: 2px solid #ffffff9c;
+  border-radius: 50%;
+  content: '';
+}
+
+.shelf-box i {
+  margin-top: 37px;
+  color: #fffaf0;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px #4a3b2b61;
+}
+
+.shelf-box--sage {
+  background: linear-gradient(125deg, #9aab82, #6e896f);
+}
+
+.shelf-box--coral {
+  background: linear-gradient(125deg, #e19369, #bd654e);
+}
+
+.shelf-box--cream {
+  background: linear-gradient(125deg, #f5dfb1, #d0a76e);
+}
+
+.shelf-box--cream i {
+  color: #5a4b35;
+  text-shadow: none;
+}
+
+.shelf-box--gold {
+  background: linear-gradient(125deg, #e7bd67, #c58c42);
+}
+
+.shelf-box--mint {
+  background: linear-gradient(125deg, #c1d0a7, #8ca67e);
+}
+
+.shelf-box--rose {
+  background: linear-gradient(125deg, #d5a19a, #a86e69);
+}
+
+.shelf-scene--hero .floating {
+  position: absolute;
+  z-index: 2;
+  color: #7a9a74;
+  animation: shelf-twinkle 4.2s ease-in-out infinite;
+}
+
+.shelf-scene--hero .floating--one {
+  top: 35%;
+  left: 9%;
+  font-size: 41px;
+  animation-delay: 0.4s;
+}
+
+.shelf-scene--hero .floating--two {
+  right: 8%;
+  bottom: 20%;
+  color: #df8d52;
+  font-size: 31px;
+  animation-delay: 1.8s;
+}
+
+.shelf-scene--hero .floating--three {
+  top: 12%;
+  left: 31%;
+  color: #dca453;
+  font-size: 22px;
+  animation-delay: 2.7s;
+}
+
+@keyframes shelf-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: rotate(0) scale(1.5);
+  }
+
+  50% {
+    opacity: 1;
+    transform: rotate(16deg) scale(1.08);
+  }
+}
+
+.shelf-scene--login {
+  z-index: 0;
+}
+
+.shelf-scene--login .shelf-row {
+  right: 3%;
+  left: 3%;
+  height: 150px;
+}
+
+.shelf-scene--login .shelf-row--top {
+  top: 4%;
+}
+
+.shelf-scene--login .shelf-row--bottom {
+  bottom: 4%;
+}
+
+.shelf-scene--login .shelf-box {
+  width: clamp(42px, 5vw, 68px);
+  height: 94px;
+}
+
+.shelf-scene--login .shelf-box:nth-child(even) {
+  height: 112px;
+}
+
+.shelf-scene--login .shelf-plank--top {
+  top: calc(4% + 150px);
+}
+
+.shelf-scene--login .shelf-plank--bottom {
+  bottom: 4%;
+}
+
+@media (max-width: 900px) {
+  .shelf-scene--hero .shelf-row {
+    right: 5%;
+    left: 5%;
+  }
+}
+
+@media (max-width: 600px) {
+  .shelf-scene--hero .shelf-row {
+    right: 4%;
+    left: 4%;
+  }
+
+  .shelf-scene--hero .shelf-row--top {
+    top: 2%;
+    height: 100px;
+  }
+
+  .shelf-scene--hero .shelf-row--bottom {
+    top: 54%;
+    height: 90px;
+  }
+
+  .shelf-scene--hero .shelf-row--top .shelf-box {
+    height: 76px;
+  }
+
+  .shelf-scene--hero .shelf-row--bottom .shelf-box {
+    height: 66px;
+  }
+
+  .shelf-scene--hero .shelf-plank--top {
+    top: 40%;
+  }
+
+  .shelf-scene--hero .shelf-plank--bottom {
+    top: 82%;
+    height: 14px;
+  }
+
+  .shelf-scene--login .shelf-row {
+    right: -24%;
+    left: -24%;
+  }
+
+  .shelf-scene--login .shelf-row--top {
+    top: 0;
+  }
+
+  .shelf-scene--login .shelf-row--bottom {
+    bottom: 0;
+  }
+
+  .shelf-scene--login .shelf-box {
+    width: 38px;
+    height: 66px;
+  }
+
+  .shelf-scene--login .shelf-box:nth-child(even) {
+    height: 78px;
+  }
+
+  .shelf-scene--login .shelf-plank--top {
+    top: 150px;
+  }
+
+  .shelf-scene--login .shelf-plank--bottom {
+    bottom: 0;
+  }
+}

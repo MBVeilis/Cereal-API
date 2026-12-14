@@ -1,0 +1,8 @@
+.cereal-artwork-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 61px;
+  opacity: 0.46;
+}

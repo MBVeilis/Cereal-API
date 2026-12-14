@@ -1,0 +1,187 @@
+.cereal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.cereal-card {
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: inherit;
+  background: var(--paper);
+  text-align: left;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.cereal-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px #342f1e12;
+}
+
+.card-image {
+  position: relative;
+  display: grid;
+  height: 190px;
+  place-items: center;
+  overflow: hidden;
+  background: #ede6d7;
+}
+
+.card-image--1 {
+  background: #e9eee2;
+}
+
+.card-image--2 {
+  background: #f3e5d7;
+}
+
+.card-image--3 {
+  background: #e5e9e2;
+}
+
+.card-artwork {
+  position: relative;
+  z-index: 1;
+  max-width: 78%;
+  max-height: 76%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.card-type {
+  position: absolute;
+  z-index: 2;
+  top: 13px;
+  left: 14px;
+  color: #6f766b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.card-arrow {
+  position: absolute;
+  z-index: 2;
+  right: 13px;
+  bottom: 11px;
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid #ffffff94;
+  border-radius: 50%;
+  color: var(--green);
+  background: #ffffff9e;
+  font-size: 15px;
+}
+
+.card-copy {
+  padding: 16px 17px 17px;
+}
+
+.card-maker {
+  color: #8a8e83;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.card-copy h3 {
+  margin: 5px 0 15px;
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.card-facts {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eee9df;
+  color: #82867d;
+  font-size: 9px;
+}
+
+.card-facts strong {
+  color: #46564b;
+  font-size: 10px;
+}
+
+.card-facts .rating {
+  margin-left: auto;
+  color: #a56d29;
+}
+
+.empty-state {
+  display: flex;
+  min-height: 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #86887e;
+  text-align: center;
+}
+
+.empty-state > span {
+  font-size: 36px;
+}
+
+.empty-state h3 {
+  margin: 12px 0 4px;
+  color: var(--ink);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+}
+
+.empty-state p {
+  margin: 8px 0 0;
+  font-size: 12px;
+}
+
+.loading-bowl {
+  animation: bowl-bob 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes bowl-bob {
+  to {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+@media (max-width: 900px) {
+  .cereal-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cereal-grid {
+    gap: 12px;
+  }
+
+  .card-image {
+    height: 135px;
+  }
+
+  .card-copy {
+    padding: 12px;
+  }
+
+  .card-copy h3 {
+    font-size: 16px;
+  }
+
+  .card-facts {
+    gap: 7px;
+    font-size: 8px;
+  }
+
+  .card-facts strong {
+    font-size: 9px;
+  }
+}
