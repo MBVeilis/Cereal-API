@@ -43,8 +43,16 @@ jobs:
 
       - name: Set up test database schema
         run: |
+          set -euo pipefail
+
           POSTGRES_CONTAINER=$(docker ps -q --filter "ancestor=postgres:17-alpine" | head -n 1)
-          cat Cereal-API/src/database/databaseSetup.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d CerealDatabase_Test
+
+          test -n "$POSTGRES_CONTAINER"
+          test -f Cereal-API/src/database/databaseSetup.sql
+
+          docker exec -i "$POSTGRES_CONTAINER" psql -v ON_ERROR_STOP=1 -U postgres -d CerealDatabase_Test < Cereal-API/src/database/databaseSetup.sql
+
+          docker exec "$POSTGRES_CONTAINER" psql -U postgres -d CerealDatabase_Test -c "\dt"
         working-directory: CerealBackend
 
       - name: Build backend
