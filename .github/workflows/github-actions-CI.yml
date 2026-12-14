@@ -41,17 +41,11 @@ jobs:
         run: dotnet restore
         working-directory: CerealBackend
 
-      - name: Install PostgreSQL client
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
-
       - name: Set up test database schema
         run: |
-          psql -h localhost -U postgres -d CerealDatabase_Test -f Cereal-API/src/database/DatabaseSetup.sql
+          POSTGRES_CONTAINER=$(docker ps -q --filter "ancestor=postgres:17-alpine" | head -n 1)
+          cat Cereal-API/src/database/databaseSetup.sql | docker exec -i "$POSTGRES_CONTAINER" psql -U postgres -d CerealDatabase_Test
         working-directory: CerealBackend
-        env:
-          PGPASSWORD: postgres
 
       - name: Build backend
         run: dotnet build --no-restore --configuration Release
