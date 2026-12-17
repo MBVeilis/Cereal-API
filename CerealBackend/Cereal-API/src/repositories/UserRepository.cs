@@ -110,7 +110,7 @@ public class UserRepository(DatabaseConnection database) : IUserRepository
             SET username = @username,
                 password_hash = @passwordHash,
                 role = @role,
-                updated_at = CURRENT_TIMESTAMP,
+                updated_at = CURRENT_TIMESTAMP
             WHERE id = @id;
             """;
 
