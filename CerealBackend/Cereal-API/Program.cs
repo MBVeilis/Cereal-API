@@ -8,6 +8,7 @@ using Cereal_API.src.repositories;
 using Cereal_API.src.repositories.Interfaces;
 using Cereal_API.src.services;
 using Cereal_API.src.services.Interfaces;
+using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -29,9 +30,11 @@ builder.Services.AddSingleton<DatabaseConnection>();
 builder.Services.AddScoped<CerealParser>();
 
 builder.Services.AddScoped<ICerealRepository, CerealRepository>();
+builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ICerealService, CerealService>();
 builder.Services.AddScoped<ICerealImportService, CerealImportService>();
 builder.Services.AddScoped<ICerealImageService, CerealImageService>();
+builder.Services.AddScoped<IUserService, UserService>();
 
 // Configure JWT authentication.
 builder.Services
@@ -50,6 +53,9 @@ builder.Services
 
             ValidateIssuerSigningKey = true,
             IssuerSigningKey = new SymmetricSecurityKey(signingKey),
+
+            RoleClaimType = ClaimTypes.Role,
+            NameClaimType = ClaimTypes.Name,
 
             ClockSkew = TimeSpan.Zero
         };

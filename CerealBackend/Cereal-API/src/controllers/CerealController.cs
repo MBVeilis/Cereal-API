@@ -91,7 +91,7 @@ public class CerealController(
     }
 
     // POST: api/cereals
-    [Authorize]
+    [Authorize(Roles = "Admin, Editor")]
     [HttpPost]
     public async Task<IActionResult> SaveCereal([FromBody] Cereal cereal)
     {
@@ -131,7 +131,7 @@ public class CerealController(
     }
 
     // POST: api/cereals/import
-    [Authorize]
+    [Authorize(Roles = "Admin")]
     [HttpPost("import")]
     public async Task<IActionResult> ImportCereals()
     {
@@ -155,7 +155,7 @@ public class CerealController(
     }
 
     // DELETE: api/cereals/1
-    [Authorize]
+    [Authorize(Roles = "Admin, Editor")]
     [HttpDelete("{id}")]
     public async Task<IActionResult> DeleteCereal(int id)
     {
