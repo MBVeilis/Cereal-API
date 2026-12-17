@@ -1,25 +1,29 @@
 ﻿<Project Sdk="MSTest.Sdk/4.0.2">
 
-  <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>Cereal_API_Test</RootNamespace>
-    <LangVersion>latest</LangVersion>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-    <UseVSTest>true</UseVSTest>
-    <UserSecretsId>e1abe172-ee71-4228-99f1-3110f938687c</UserSecretsId>
-  </PropertyGroup>
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <RootNamespace>Cereal_API_Test</RootNamespace>
+        <LangVersion>latest</LangVersion>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UseVSTest>true</UseVSTest>
+        <UserSecretsId>e1abe172-ee71-4228-99f1-3110f938687c</UserSecretsId>
+    </PropertyGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Moq" Version="4.21.0" />
-  </ItemGroup>
+    <ItemGroup>
+        <PackageReference Include="Moq" Version="4.21.0" />
+    </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Cereal-API\Cereal-API.csproj" />
-  </ItemGroup>
+    <ItemGroup>
+        <ProjectReference Include="..\Cereal-API\Cereal-API.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+	    <None Include="..\Cereal-API\cereal.csv" Link="cereal.csv" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
 
 	<ItemGroup>
-		<None Include="..\Cereal-API\cereal.csv" Link="cereal.csv" CopyToOutputDirectory="PreserveNewest" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.14" />
 	</ItemGroup>
 
 </Project>

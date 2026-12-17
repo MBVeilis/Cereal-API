@@ -151,3 +151,6 @@ foreach (var cereal in cereals.Take(5))
 */
 
 app.Run();
+
+// Makes it possible for WebApplicationFactory to start the API from the testproject
+public partial class Program { }

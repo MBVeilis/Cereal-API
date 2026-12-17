@@ -9,6 +9,7 @@ namespace Cereal_API_Test.Tests.Repositories;
 public abstract class RepositoryTestBase
 {
     protected CerealRepository Repository { get; private set; } = null!;
+    protected UserRepository UserRepository { get; private set; } = null!;
 
     [TestInitialize]
     public async Task InitializeRepositoryTest()
@@ -40,16 +41,17 @@ public abstract class RepositoryTestBase
 
         var database = new DatabaseConnection(configuration);
 
-        // Clear the test table before every test.
+        // Clear both test tables before every test.
         await using var connection = database.CreateConnection();
         await connection.OpenAsync();
 
         await using var command = new NpgsqlCommand(
-            "TRUNCATE TABLE cereals RESTART IDENTITY CASCADE;",
+            "TRUNCATE TABLE cereals, users RESTART IDENTITY CASCADE;",
             connection);
 
         await command.ExecuteNonQueryAsync();
 
         Repository = new CerealRepository(database);
+        UserRepository = new UserRepository(database);
     }
 }
