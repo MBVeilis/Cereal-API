@@ -1,8 +1,8 @@
 # Cereal API
 
-A RESTful API built with **C# and ASP.NET Core (.NET 10)** for managing breakfast cereal products. The solution includes a PostgreSQL database, a React frontend project, automated tests, and a GitHub Actions CI workflow.
+A RESTful API built with **C# and ASP.NET Core (.NET 10)** for managing breakfast cereal products. The solution includes a PostgreSQL database, a React frontend, a separate backend test project, and a GitHub Actions CI workflow.
 
-The API provides CRUD operations, filtering, sorting, CSV import, image retrieval, and JWT-based authentication.
+The API supports cereal CRUD operations, filtering, sorting, CSV import, image retrieval, database-backed user authentication, and role-based authorization using JSON Web Tokens (JWT).
 
 ## Table of Contents
 
@@ -21,35 +21,33 @@ The API provides CRUD operations, filtering, sorting, CSV import, image retrieva
 
 ## 1. Project Description
 
-The Cereal API is a backend application designed to manage breakfast cereal product data.
+The Cereal API is a backend application for managing breakfast cereal product data.
 
 The project is based on a dataset containing 77 cereal products. Each product contains information such as its name, manufacturer, nutritional values, weight, serving size, and rating.
 
-The solution consists of a backend API, a frontend project, and a separate test project.
+The solution consists of three main projects:
+
+- `CerealBackend` – the ASP.NET Core Web API and database-related files.
+- `CerealFrontend` – the React application built with Vite and TypeScript.
+- `Cereal-API-Test` – the automated backend test project.
 
 The API provides functionality to:
 
-- Retrieve all cereal products.
-- Retrieve a specific cereal by ID.
-- Create new cereal products.
-- Update existing cereal products.
-- Delete cereal products.
+- Retrieve all cereal products and retrieve a specific cereal by ID.
+- Create, update, and delete cereal products.
 - Filter and sort cereal products.
 - Import cereal data from a CSV file.
-- Retrieve product images.
-- Authenticate users using JSON Web Tokens (JWT).
+- Retrieve cereal product images.
+- Authenticate users and authorize requests based on user roles.
+- Create, retrieve, update, and delete user accounts as an administrator.
 
 The backend follows a layered architecture, separating controllers, services, repositories, parsers, models, and database access.
 
-The database is accessed using Npgsql and handwritten, parameterized SQL queries rather than Entity Framework migrations.
-
-The frontend is initialized using React, Vite, and TypeScript and is intended to provide a user interface for interacting with the API.
+PostgreSQL is accessed through Npgsql and handwritten, parameterized SQL queries. Entity Framework migrations are not used.
 
 ---
 
 ## 2. Technologies and Dependencies
-
-The project uses the following technologies:
 
 | Technology | Purpose |
 |---|---|
@@ -59,15 +57,17 @@ The project uses the following technologies:
 | PostgreSQL | Relational database |
 | Npgsql | PostgreSQL database connectivity |
 | CsvHelper | CSV parsing |
-| JWT Bearer Authentication | API authentication and authorization |
+| JWT Bearer Authentication | Authentication and authorization |
+| PasswordHasher | Secure password hashing |
 | Swagger / OpenAPI | API documentation and testing |
 | MSTest | Automated backend testing |
 | Moq | Mocking dependencies in unit tests |
+| Microsoft.AspNetCore.Mvc.Testing | Hosting the API for integration tests |
 | React | Frontend library |
 | Vite | Frontend development server and build tool |
 | TypeScript | Frontend programming language |
 | Node.js and npm | Frontend tooling and package management |
-| GitHub Actions | Continuous integration and automated builds |
+| GitHub Actions | Continuous integration |
 
 ### Main backend NuGet packages
 
@@ -79,28 +79,19 @@ The backend uses packages including:
 - `Microsoft.AspNetCore.OpenApi`
 - `Swashbuckle.AspNetCore`
 
-The test project uses:
+The test project uses packages including:
 
 - `MSTest.Sdk`
 - `Moq`
+- `Microsoft.AspNetCore.Mvc.Testing`
 
-### Frontend dependencies
-
-The frontend uses the standard React, Vite, and TypeScript tooling, together with the dependencies defined in `CerealFrontend/package.json`.
+Frontend dependencies are defined in `CerealFrontend/package.json`.
 
 ---
 
 ## 3. Project Structure
 
-The repository contains three main projects:
-
-- `CerealBackend` – the ASP.NET Core Web API and its database-related files.
-- `CerealFrontend` – the React application built with Vite and TypeScript.
-- `Cereal-API-Test` – the automated backend test project.
-
-The repository also contains a GitHub Actions workflow used for continuous integration.
-
-### Repository overview
+The repository contains the following main projects and supporting files:
 
 ```text
 Cereal-API/
@@ -110,41 +101,41 @@ Cereal-API/
 │       └── github-actions-CI.yml
 │
 ├── CerealBackend/
-│   │
 │   └── Cereal-API/
-│       │
-│       ├── Database/
-│       │   └── DatabaseSetup.sql
-│       │
-│       ├── Cereal Pictures/
-│       │
 │       ├── src/
 │       │   ├── controllers/
 │       │   │   ├── AuthController.cs
-│       │   │   └── CerealController.cs
+│       │   │   ├── CerealController.cs
+│       │   │   └── UserController.cs
 │       │   │
 │       │   ├── database/
-│       │   │   └── DatabaseConnection.cs
+│       │   │   ├── DatabaseConnection.cs
+│       │   │   └── DatabaseSetup.sql
 │       │   │
 │       │   ├── models/
+│       │   │   ├── DTO/
 │       │   │   ├── Cereal.cs
 │       │   │   ├── CerealFilter.cs
-│       │   │   └── LoginRequest.cs
+│       │   │   ├── LoginRequest.cs
+│       │   │   └── User.cs
 │       │   │
 │       │   ├── parsers/
 │       │   │   └── CerealParser.cs
 │       │   │
 │       │   ├── repositories/
 │       │   │   ├── Interfaces/
-│       │   │   │   └── ICerealRepository.cs
-│       │   │   └── CerealRepository.cs
+│       │   │   ├── CerealRepository.cs
+│       │   │   └── UserRepository.cs
 │       │   │
 │       │   └── services/
 │       │       ├── Interfaces/
 │       │       ├── CerealService.cs
 │       │       ├── CerealImportService.cs
-│       │       └── CerealImageService.cs
+│       │       ├── CerealImageService.cs
+│       │       └── UserService.cs
 │       │
+│       ├── wwwroot/
+│       │   └── Cereal Pictures/
 │       ├── cereal.csv
 │       ├── Program.cs
 │       └── Cereal-API.csproj
@@ -152,7 +143,6 @@ Cereal-API/
 ├── CerealFrontend/
 │   ├── public/
 │   ├── src/
-│   ├── index.html
 │   ├── package.json
 │   ├── package-lock.json
 │   ├── tsconfig.json
@@ -160,18 +150,16 @@ Cereal-API/
 │
 ├── Cereal-API-Test/
 │   ├── Tests/
-│   │   └── Repositories/
-│   │   |   ├── RepositoryTestBase.cs
-│   │   |   └── CerealRepositoryTests.cs
-|   |   |
-|   |   ├── AuthControllerTests.cs
-|   |   ├── CerealControllerTests.cs
-|   |   ├── CerealImageServiceTests.cs
-|   |   ├── CerealImportServiceTests.cs
-|   |   ├── CerealParserTests.cs
-|   |   └── CerealServiceTests.cs
-|   |
-|   ├── cereal.csv   
+│   │   ├── Integration/
+│   │   │   ├── CerealApiFactory.cs
+│   │   │   ├── CerealAuthorizationTests.cs
+│   │   │   ├── CerealImportAuthorizationTests.cs
+│   │   │   └── UserAuthorizationTests.cs
+│   │   ├── Repositories/
+│   │   │   ├── RepositoryTestBase.cs
+│   │   │   ├── CerealRepositoryTests.cs
+│   │   │   └── UserRepositoryTests.cs
+│   │   └── Unit test files
 │   ├── MSTestSettings.cs
 │   └── Cereal-API-Test.csproj
 │
@@ -179,53 +167,24 @@ Cereal-API/
 └── .gitignore
 ```
 
-*Note: This is a simplified overview of the main project structure. Some additional files, interfaces, configuration files, and frontend scaffold files may be omitted.*
+*Note: This is a simplified overview. Some interfaces, DTOs, test classes, and frontend files are omitted.*
 
 ### Backend architecture
 
-**Controllers**
+- **Controllers** handle HTTP requests, apply endpoint authorization, and return HTTP responses.
+- **Services** contain application logic and coordinate operations between controllers and repositories.
+- **Repositories** perform database operations using parameterized SQL queries through Npgsql.
+- **Models and DTOs** represent application data and define the data returned to or received from API clients.
+- **Parsers** read and convert CSV data into `Cereal` objects.
+- **Database** contains the database connection functionality and SQL setup script.
 
-Handle incoming HTTP requests, validate input, and return appropriate HTTP responses.
+### Frontend
 
-**Services**
-
-Contain application logic and coordinate operations between controllers and repositories.
-
-**Repositories**
-
-Handle database operations using parameterized SQL queries through Npgsql.
-
-**Models**
-
-Represent cereal products, filtering parameters, and login requests.
-
-**Parsers**
-
-Read and convert CSV data into Cereal objects.
-
-**Database**
-
-Contains database connection functionality and SQL setup scripts.
-
-### Frontend structure
-
-The frontend is initialized using React, Vite, and TypeScript.
-
-The `src` directory is intended to contain the React components, application logic, and styling.
-
-The frontend has not yet been implemented with API functionality. It is currently a starting point for future development.
+The frontend is built with React, Vite, and TypeScript. It provides the user-facing application for interacting with the API. Its dependencies and available scripts are defined in `CerealFrontend/package.json`.
 
 ### Test project
 
-The separate `Cereal-API-Test` project contains unit tests and PostgreSQL repository integration tests.
-
-It references the backend project and uses MSTest and Moq.
-
-### GitHub Actions
-
-The `.github/workflows` directory contains the CI workflow.
-
-The workflow automatically builds and tests the backend and checks the frontend whenever changes are pushed or a pull request is created.
+The separate `Cereal-API-Test` project contains unit tests, repository integration tests, and API integration tests. It uses MSTest and Moq, and references the backend project.
 
 ---
 
@@ -233,7 +192,7 @@ The workflow automatically builds and tests the backend and checks the frontend 
 
 ### Prerequisites
 
-Before running the project, make sure the following are installed:
+Install the following:
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [PostgreSQL](https://www.postgresql.org/download/)
@@ -246,35 +205,27 @@ An IDE such as Visual Studio or Visual Studio Code is recommended.
 
 ```bash
 git clone https://github.com/MBVeilis/Cereal-API.git
-```
-
-Navigate to the repository:
-
-```bash
 cd Cereal-API
 ```
 
 ### Backend setup
 
-Navigate to the backend project directory:
+Navigate to the backend directory:
 
 ```bash
 cd CerealBackend
 ```
 
-Restore NuGet packages:
+Restore NuGet packages and build the solution:
 
 ```bash
 dotnet restore
-```
-
-Configure User Secrets as described in [Configuration and Authentication](#6-configuration-and-authentication).
-
-Build the backend:
-
-```bash
 dotnet build
 ```
+
+Configure the required User Secrets as described in [Configuration and Authentication](#6-configuration-and-authentication).
+
+Make sure PostgreSQL is running and the database has been created as described in [Database Setup](#5-database-setup).
 
 Run the API:
 
@@ -282,7 +233,7 @@ Run the API:
 dotnet run
 ```
 
-When running in development mode, Swagger UI can be used to explore and test the API:
+When running in development mode, Swagger UI can be used to explore and test the API. The URL is normally:
 
 ```text
 /swagger
@@ -290,53 +241,39 @@ When running in development mode, Swagger UI can be used to explore and test the
 
 ### Frontend setup
 
-Open a separate terminal and navigate to the frontend directory:
+Open a separate terminal and navigate to the frontend directory from the repository root:
 
 ```bash
 cd CerealFrontend
-```
-
-Install the npm dependencies:
-
-```bash
 npm ci
-```
-
-Start the Vite development server:
-
-```bash
 npm run dev
 ```
 
-Vite will display the local development URL in the terminal, typically:
+Vite displays the local development URL in the terminal, typically:
 
 ```text
 http://localhost:5173
 ```
 
-The frontend is currently an initial React/Vite/TypeScript setup and does not yet contain API integration.
+### Database health check
 
-### Backend database health check
-
-The API also provides a database health endpoint:
+The API provides a database health endpoint:
 
 ```http
 GET /api/health/database
 ```
 
-This endpoint checks whether the application can connect to PostgreSQL.
+It checks whether the application can connect to PostgreSQL.
 
 ---
 
 ## 5. Database Setup
 
-The application uses PostgreSQL with a database named:
+The application uses PostgreSQL. The development database is named:
 
 ```text
 CerealDatabase
 ```
-
-The main table is named `cereals`.
 
 ### Create the database
 
@@ -346,97 +283,88 @@ Create the database in PostgreSQL:
 CREATE DATABASE "CerealDatabase";
 ```
 
-Connect to the newly created database and execute the SQL script located at:
+Connect to the database and execute the setup script:
 
 ```text
-Database/DatabaseSetup.sql
+CerealBackend/Cereal-API/src/database/DatabaseSetup.sql
 ```
 
-### Database schema
+The SQL script creates the tables required by the application, including:
 
-The setup script creates the `cereals` table:
+- `cereals` – stores cereal product data.
+- `users` – stores user accounts, password hashes, roles, and timestamps.
 
-```sql
-CREATE TABLE IF NOT EXISTS cereals
-(
-    id INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,
-
-    name VARCHAR(255) NOT NULL,
-    mfr VARCHAR(10) NOT NULL,
-    type VARCHAR(10) NOT NULL,
-
-    calories INTEGER NOT NULL,
-    protein INTEGER NOT NULL,
-    fat INTEGER NOT NULL,
-    sodium INTEGER NOT NULL,
-
-    fiber NUMERIC(12, 6) NOT NULL,
-    carbo NUMERIC(12, 6) NOT NULL,
-
-    sugars INTEGER NOT NULL,
-    potass INTEGER NOT NULL,
-    vitamins INTEGER NOT NULL,
-    shelf INTEGER NOT NULL,
-
-    weight NUMERIC(12, 6) NOT NULL,
-    cups NUMERIC(12, 6) NOT NULL,
-    rating NUMERIC(12, 6) NOT NULL
-);
-```
+The `users` table stores password hashes rather than plain-text passwords. User records also include a role, a creation timestamp, and an optional update timestamp.
 
 ### Database access
 
 Database access is handled through the `DatabaseConnection` class.
 
-The repository uses Npgsql and handwritten SQL statements with parameters to interact with PostgreSQL.
+Repositories use Npgsql and handwritten SQL statements with parameters to interact with PostgreSQL. This provides direct control over database queries without relying on Entity Framework migrations.
 
-This approach avoids relying on Entity Framework migrations and gives direct control over database queries.
-
-The database connection string is retrieved from User Secrets using:
+The database connection string is read from configuration using:
 
 ```text
 ConnectionStrings:CerealDatabase
 ```
 
+For local development, store the connection string in User Secrets rather than committing credentials to source control.
+
 ---
 
 ## 6. Configuration and Authentication
 
-The API uses JWT Bearer Authentication to protect endpoints that modify cereal data.
+The API uses JWT Bearer Authentication and role-based authorization.
 
-### JWT configuration
+### Configuration with User Secrets
 
-The following settings must be configured using User Secrets:
+The backend requires a database connection string and JWT configuration.
 
 | Key | Description |
 |---|---|
-| `Jwt:Key` | Secret signing key, stored as Base64 |
+| `ConnectionStrings:CerealDatabase` | PostgreSQL connection string |
+| `Jwt:Key` | Base64-encoded JWT signing key |
 | `Jwt:Issuer` | Token issuer |
 | `Jwt:Audience` | Intended token audience |
 | `Jwt:ExpiresInMinutes` | Token lifetime in minutes |
-| `Jwt:Username` | Login username |
-| `Jwt:Password` | Login password |
 
 Example commands:
 
 ```bash
+dotnet user-secrets set "ConnectionStrings:CerealDatabase" "Host=localhost;Port=5432;Database=CerealDatabase;Username=YOUR_DB_USER;Password=YOUR_DB_PASSWORD"
 dotnet user-secrets set "Jwt:Key" "YOUR_BASE64_ENCODED_KEY"
 dotnet user-secrets set "Jwt:Issuer" "CerealApi"
 dotnet user-secrets set "Jwt:Audience" "CerealApiClient"
 dotnet user-secrets set "Jwt:ExpiresInMinutes" "60"
-dotnet user-secrets set "Jwt:Username" "YOUR_USERNAME"
-dotnet user-secrets set "Jwt:Password" "YOUR_PASSWORD"
 ```
 
-Use a securely generated signing key and a strong password. Do not commit credentials or signing keys to source control.
+Use a securely generated signing key. Do not commit credentials, passwords, or signing keys to source control.
+
+### User accounts and password security
+
+User accounts are stored in the PostgreSQL `users` table. Passwords are hashed using ASP.NET Core's `PasswordHasher<User>`; the API does not store or return plain-text passwords.
+
+The first administrator account is created through the application's one-time initial-admin setup process. After an administrator exists, administrators can manage user accounts through the user-management endpoints.
+
+### Roles and permissions
+
+The API uses three roles:
+
+| Role | Permissions |
+|---|---|
+| `Admin` | Read cereal data, create/update/delete cereals, import CSV data, and manage users |
+| `Editor` | Read cereal data and create/update/delete cereals |
+| `User` | Read cereal data |
+
+Cereal reads and image retrieval are public and do not require a JWT. Endpoints that modify data require an appropriate role.
 
 ### Authentication flow
 
-1. The client sends a username and password to the login endpoint.
-2. The API validates the credentials.
-3. If the credentials are valid, the API generates a JWT.
-4. The client receives an access token.
-5. The client includes the token in the `Authorization` header when calling protected endpoints.
+1. A client sends a username and password to `POST /api/auth/login`.
+2. The API checks the credentials against the stored user account.
+3. If the credentials are valid, the API generates a JWT containing the user's identity and role claims.
+4. The client receives the access token.
+5. The client sends the token in the `Authorization` header when calling protected endpoints.
 
 Example authorization header:
 
@@ -444,13 +372,11 @@ Example authorization header:
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-If the credentials are invalid, the API returns `401 Unauthorized`.
+Invalid or missing credentials result in `401 Unauthorized`. An authenticated user without the required role receives `403 Forbidden`.
 
 ---
 
 ## 7. API Endpoints
-
-The following endpoints are available.
 
 ### Health check
 
@@ -458,7 +384,7 @@ The following endpoints are available.
 |---|---|---|
 | GET | `/api/health/database` | Public |
 
-Checks whether the API can connect to the PostgreSQL database.
+Checks whether the API can connect to PostgreSQL.
 
 ### Authentication
 
@@ -477,12 +403,10 @@ Content-Type: application/json
 
 ```json
 {
-    "username": "YOUR_USERNAME",
-    "password": "YOUR_PASSWORD"
+  "username": "YOUR_USERNAME",
+  "password": "YOUR_PASSWORD"
 }
 ```
-
-A successful response contains an access token and its token type.
 
 ### Retrieve cereals
 
@@ -490,9 +414,7 @@ A successful response contains an access token and its token type.
 |---|---|---|
 | GET | `/api/cereals` | Public |
 
-Returns cereal products.
-
-The endpoint supports filtering and sorting through query parameters.
+Returns cereal products. The endpoint supports filtering and sorting through query parameters.
 
 Example:
 
@@ -500,7 +422,7 @@ Example:
 GET /api/cereals?type=C&fat=1&fatOperator=eq
 ```
 
-Filtering supports numeric comparison operators:
+Numeric filters support the following comparison operators:
 
 | Operator | Meaning |
 |---|---|
@@ -511,41 +433,22 @@ Filtering supports numeric comparison operators:
 | `gte` | Greater than or equal to |
 | `lte` | Less than or equal to |
 
-Numeric filters use the corresponding operator parameter, for example:
+Example numeric filter:
 
-```text
-protein=2&proteinOperator=gt
+```http
+GET /api/cereals?protein=2&proteinOperator=gt
 ```
 
 The API also supports filtering by manufacturer and cereal type, as well as minimum and maximum rating.
 
-Sorting is supported through:
-
-```text
-sortBy
-sortDirection
-```
-
-The sort direction accepts `ASC` or `DESC`.
+Sorting uses the `sortBy` and `sortDirection` query parameters. The sort direction accepts `ASC` or `DESC`.
 
 Supported sorting fields include:
 
-- `name`
-- `mfr`
-- `type`
-- `calories`
-- `protein`
-- `fat`
-- `sodium`
-- `fiber`
-- `carbo`
-- `sugars`
-- `potass`
-- `vitamins`
-- `shelf`
-- `weight`
-- `cups`
-- `rating`
+- `name`, `mfr`, `type`
+- `calories`, `protein`, `fat`, `sodium`
+- `fiber`, `carbo`, `sugars`, `potass`, `vitamins`
+- `shelf`, `weight`, `cups`, `rating`
 
 Example:
 
@@ -559,27 +462,20 @@ GET /api/cereals?sortBy=rating&sortDirection=DESC
 |---|---|---|
 | GET | `/api/cereals/{id}` | Public |
 
-Returns a specific cereal product.
-
-Example:
-
-```http
-GET /api/cereals/1
-```
-
-If the cereal exists, the API returns the product. Otherwise, it returns `404 Not Found`.
+Returns a specific cereal product. If the cereal does not exist, the API returns `404 Not Found`.
 
 ### Create or update a cereal
 
 | Method | Endpoint | Access |
 |---|---|---|
-| POST | `/api/cereals` | JWT required |
+| POST | `/api/cereals` | `Admin`, `Editor` |
 
-This endpoint supports both creating and updating cereal products.
+The endpoint supports both creating and updating cereal products:
 
 - If the cereal has no ID (`Id = 0`), a new product is created.
-- If the cereal has an existing positive ID, the existing product is updated.
+- If the cereal has an existing positive ID, that product is updated.
 - If a positive ID does not exist, the API returns `400 Bad Request`.
+- A negative ID is rejected.
 
 Example request:
 
@@ -591,23 +487,23 @@ Content-Type: application/json
 
 ```json
 {
-    "id": 0,
-    "name": "Example Cereal",
-    "mfr": "K",
-    "type": "C",
-    "calories": 100,
-    "protein": 3,
-    "fat": 2,
-    "sodium": 150,
-    "fiber": 2.5,
-    "carbo": 10,
-    "sugars": 5,
-    "potass": 100,
-    "vitamins": 25,
-    "shelf": 2,
-    "weight": 1.0,
-    "cups": 0.75,
-    "rating": 50.0
+  "id": 0,
+  "name": "Example Cereal",
+  "mfr": "K",
+  "type": "C",
+  "calories": 100,
+  "protein": 3,
+  "fat": 2,
+  "sodium": 150,
+  "fiber": 2.5,
+  "carbo": 10,
+  "sugars": 5,
+  "potass": 100,
+  "vitamins": 25,
+  "shelf": 2,
+  "weight": 1.0,
+  "cups": 0.75,
+  "rating": 50.0
 }
 ```
 
@@ -615,37 +511,30 @@ Possible responses include:
 
 | Status code | Description |
 |---|---|
-| 201 Created | Cereal successfully created |
-| 200 OK | Cereal successfully updated |
-| 400 Bad Request | Invalid input or unknown update ID |
-| 401 Unauthorized | Missing or invalid JWT |
+| `201 Created` | Cereal successfully created |
+| `200 OK` | Cereal successfully updated |
+| `400 Bad Request` | Invalid ID or unknown update ID |
+| `401 Unauthorized` | Missing or invalid JWT |
+| `403 Forbidden` | User does not have the required role |
 
 ### Import cereals from CSV
 
 | Method | Endpoint | Access |
 |---|---|---|
-| POST | `/api/cereals/import` | JWT required |
+| POST | `/api/cereals/import` | `Admin` |
 
-Imports cereal products from the CSV dataset.
+Imports cereal products from `cereal.csv`. The import is manual and must be triggered through this endpoint.
 
-The import is manual and must be triggered through this endpoint.
-
-The import is only allowed when the `cereals` table is empty. If the table already contains data, the import is cancelled to prevent accidental duplication or overwriting.
-
-Example:
-
-```http
-POST /api/cereals/import
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
+The import is only allowed when the `cereals` table is empty. If the table already contains data, the import is cancelled to prevent duplicate imports.
 
 Possible responses include:
 
 | Status code | Description |
 |---|---|
-| 200 OK | Import completed |
-| 401 Unauthorized | Missing or invalid JWT |
-| 409 Conflict | Database already contains cereal data |
+| `200 OK` | Import completed |
+| `401 Unauthorized` | Missing or invalid JWT |
+| `403 Forbidden` | User does not have the required role |
+| `409 Conflict` | Database already contains cereal data |
 
 ### Retrieve a cereal image
 
@@ -653,40 +542,42 @@ Possible responses include:
 |---|---|---|
 | GET | `/api/cereals/{id}/image` | Public |
 
-Returns the image associated with a cereal product.
+Returns the image associated with a cereal product. The image service uses the cereal's manufacturer code to determine which image should be returned.
 
-The image service uses the cereal's manufacturer information to determine which image should be returned.
-
-Example:
-
-```http
-GET /api/cereals/1/image
-```
-
-If the cereal or its image cannot be found, the API returns an appropriate error response.
+If the cereal or its image cannot be found, the API returns `404 Not Found`.
 
 ### Delete a cereal
 
 | Method | Endpoint | Access |
 |---|---|---|
-| DELETE | `/api/cereals/{id}` | JWT required |
+| DELETE | `/api/cereals/{id}` | `Admin`, `Editor` |
 
 Deletes a cereal product by ID.
-
-Example:
-
-```http
-DELETE /api/cereals/1
-Authorization: Bearer YOUR_ACCESS_TOKEN
-```
 
 Possible responses:
 
 | Status code | Description |
 |---|---|
-| 204 No Content | Cereal successfully deleted |
-| 401 Unauthorized | Missing or invalid JWT |
-| 404 Not Found | Cereal does not exist |
+| `204 No Content` | Cereal successfully deleted |
+| `401 Unauthorized` | Missing or invalid JWT |
+| `403 Forbidden` | User does not have the required role |
+| `404 Not Found` | Cereal does not exist |
+
+### User management
+
+All user-management endpoints require the `Admin` role.
+
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/users` | `Admin` |
+| GET | `/api/users/{id}` | `Admin` |
+| POST | `/api/users` | `Admin` |
+| PUT | `/api/users/{id}` | `Admin` |
+| DELETE | `/api/users/{id}` | `Admin` |
+
+Administrators can list users, retrieve an individual user, create accounts, update user information and roles, and delete users.
+
+Password hashes are not included in user API responses. The API also protects important administrator safeguards, including preventing an administrator from deleting their own account and preventing the removal or demotion of the last administrator.
 
 ---
 
@@ -696,30 +587,24 @@ Possible responses:
 
 The application uses CsvHelper to parse cereal data from `cereal.csv`.
 
-The dataset contains 77 cereal products and uses semicolons (`;`) as delimiters.
-
-The CSV contains a header row followed by a row describing the data types of each column. The parser skips the data-type row before converting the remaining records into `Cereal` objects.
+The dataset contains 77 cereal products and uses semicolons (`;`) as delimiters. The CSV contains a header row followed by a row describing the data types of each column. The parser skips the data-type row before converting the remaining records into `Cereal` objects.
 
 The parser uses invariant culture to correctly handle decimal values.
 
-The CSV file must be available as:
+The CSV file must be available in the application's content root directory:
 
 ```text
 cereal.csv
 ```
 
-in the application's content root directory.
-
 ### Import process
 
-CSV import is handled by the `CerealImportService`.
-
-The process is:
+CSV import is handled by `CerealImportService`:
 
 1. The client sends an authenticated request to `/api/cereals/import`.
 2. The import service locates `cereal.csv`.
-3. The `CerealParser` converts the CSV records into `Cereal` objects.
-4. The repository checks whether the database table is empty.
+3. `CerealParser` converts the CSV records into `Cereal` objects.
+4. The repository checks whether the `cereals` table is empty.
 5. If the table is empty, the records are inserted into PostgreSQL.
 6. If the table already contains data, the import is cancelled.
 
@@ -727,62 +612,41 @@ The repository uses a database transaction and an exclusive table lock during im
 
 ### Product images
 
-The application also supports retrieving cereal product images.
+Images are handled by `CerealImageService`, which maps manufacturer codes to image paths.
 
-Images are handled by the `CerealImageService`, which maps manufacturer codes to image paths.
+The controller exposes images through:
 
-The controller exposes these images through:
-
-```text
+```http
 GET /api/cereals/{id}/image
 ```
 
-The image endpoint uses the cereal's manufacturer to determine which image to return.
-
-Images are served as physical files from the application's web root.
+Images are served as physical files from the backend's `wwwroot/Cereal Pictures` directory.
 
 ---
 
 ## 9. Testing
 
-The project contains a separate test project:
+The separate `Cereal-API-Test` project contains automated backend tests using MSTest and Moq.
 
-```text
-Cereal-API-Test
-```
+The test suite includes:
 
-The test project uses MSTest and Moq.
+- **Unit tests** for parsers, services, and controllers. Dependencies are mocked where appropriate.
+- **Repository integration tests** that execute database operations against PostgreSQL.
+- **API integration tests** that host the API using `WebApplicationFactory` and verify HTTP responses and role-based authorization.
 
-Both unit tests and repository integration tests are included.
+### Test database
 
-### Test coverage
-
-| Test class | Number of tests | Purpose |
-|---|---:|---|
-| `CerealParserTests` | 3 | CSV parsing and data validation |
-| `CerealImageServiceTests` | 3 | Manufacturer image mapping |
-| `CerealServiceTests` | 8 | Service-layer CRUD operations |
-| `CerealImportServiceTests` | 4 | CSV import service behavior |
-| `CerealControllerTests` | 15 | Controller responses and endpoint logic |
-| `AuthControllerTests` | 4 | Login and JWT generation |
-| `CerealRepositoryTests` | 13 | PostgreSQL repository integration tests |
-| **Total** | **50** | |
-
-### Unit tests
-
-Unit tests use mocked dependencies where appropriate.
-
-They verify that individual components behave correctly without requiring every test to access the database.
-
-### Repository integration tests
-
-The repository integration tests use a separate PostgreSQL database:
+Repository and API integration tests use a separate PostgreSQL database:
 
 ```text
 CerealDatabase_Test
 ```
 
-This database must be created separately from the main `CerealDatabase`.
+Create this database separately from the development database and apply the database setup script:
+
+```text
+CerealBackend/Cereal-API/src/database/DatabaseSetup.sql
+```
 
 The test project has its own User Secrets configuration and uses the connection string key:
 
@@ -790,33 +654,31 @@ The test project has its own User Secrets configuration and uses the connection 
 ConnectionStrings:CerealDatabase
 ```
 
-The connection string must point to `CerealDatabase_Test`.
+The connection string must point to `CerealDatabase_Test`. The repository test setup checks the database name before running destructive cleanup operations. Tests clear relevant test data and reset identity sequences as part of their setup.
 
-The integration test setup checks the database name before executing tests. It also clears the test table before each test and resets the identity sequence.
-
-**Important:** Never configure the test project to use the production or development database. The repository tests execute destructive cleanup operations against the test table.
+**Important:** Never configure the test project to use the development or production database. Integration tests perform cleanup operations against the test database.
 
 ### Run the tests
 
-From the repository root, run:
+From the repository root:
 
 ```bash
 dotnet test
 ```
 
-Alternatively, run the test project directly:
+Or run the test project directly:
 
 ```bash
-dotnet test Cereal-API-Test/Cereal-API-Test.csproj
+dotnet test CerealBackend/Cereal-API-Test/Cereal-API-Test.csproj
 ```
 
-The expected result is 50 passing tests.
+The integration tests require the test PostgreSQL database to be available and correctly configured.
 
 ---
 
 ## 10. GitHub Actions and Continuous Integration
 
-The repository uses **GitHub Actions** to automatically build and validate the backend and frontend.
+The repository uses GitHub Actions to automatically build and validate the backend and frontend.
 
 The workflow is located at:
 
@@ -824,94 +686,52 @@ The workflow is located at:
 .github/workflows/github-actions-CI.yml
 ```
 
-It is triggered automatically whenever code is pushed to the repository or a pull request is created.
+It runs automatically when changes are pushed to the repository or a pull request is created.
 
 ### Workflow overview
 
-The CI workflow contains two separate jobs:
+The CI workflow contains two jobs:
 
 | Job | Purpose |
 |---|---|
-| Backend | Restore dependencies, build the .NET application, and run backend tests |
+| Backend | Restore dependencies, build the .NET application, prepare PostgreSQL, and run backend tests |
 | Frontend | Install npm dependencies, run ESLint, and build the React application |
 
 Both jobs run on GitHub-hosted Ubuntu runners.
 
 ### Backend CI
 
-The backend job performs the following steps:
+The backend job:
 
 1. Checks out the repository.
 2. Sets up the .NET 10 SDK.
 3. Restores NuGet dependencies.
 4. Builds the backend in Release configuration.
-5. Runs the backend test project.
+5. Starts a temporary PostgreSQL service.
+6. Creates and prepares `CerealDatabase_Test` using the SQL setup script.
+7. Runs the backend test project against the temporary database.
 
-The backend job also starts a temporary PostgreSQL service using a Docker image.
-
-This database is used by the repository integration tests, which require a real PostgreSQL database.
-
-The workflow:
-
-- Creates a temporary database named `CerealDatabase_Test`.
-- Configures a connection string through an environment variable.
-- Creates the required database table using `DatabaseSetup.sql`.
-- Runs the backend tests against the temporary database.
-
-The database is isolated from the local development database and is removed when the GitHub Actions job finishes.
-
-This makes it possible to run the integration tests automatically without requiring a separately hosted database.
+The temporary database is isolated from local development data and is removed when the GitHub Actions job finishes.
 
 ### Frontend CI
 
-The frontend job performs the following steps:
+The frontend job:
 
 1. Checks out the repository.
 2. Sets up Node.js.
-3. Installs npm dependencies using `npm ci`.
+3. Installs dependencies using `npm ci`.
 4. Runs ESLint using `npm run lint`.
 5. Builds the frontend using `npm run build`.
 
-Frontend tests are not currently enabled because frontend functionality and tests have not yet been implemented.
-
-The workflow can be extended with frontend tests when they are added.
-
-### How to use GitHub Actions
-
-No manual command is required to start the CI workflow.
-
-Whenever changes are pushed to GitHub:
-
-```bash
-git add .
-git commit -m "Describe your changes"
-git push
-```
-
-GitHub Actions automatically starts the workflow.
-
-To view the results:
+### View workflow results
 
 1. Open the repository on GitHub.
 2. Navigate to the **Actions** tab.
 3. Select the latest `CI` workflow run.
-4. Open either the backend or frontend job to inspect the individual steps and their results.
+4. Open the backend or frontend job to inspect its steps and logs.
 
 A successful workflow indicates that the backend builds, the backend tests pass, and the frontend passes its lint and build checks.
 
-If a workflow fails, GitHub Actions provides logs for the failing step. These logs can be used to identify and resolve build errors, test failures, or configuration problems.
-
 ### Why use continuous integration?
 
-Continuous integration helps ensure that changes do not unintentionally break existing functionality.
-
-It provides several benefits:
-
-- Automatically verifies backend builds.
-- Runs the automated test suite after changes.
-- Tests database functionality using a temporary PostgreSQL instance.
-- Checks frontend code quality through ESLint.
-- Ensures that the frontend can be built successfully.
-- Helps identify problems before changes are merged into the main branch.
-
-The CI workflow provides an automated validation process for the project whenever new changes are introduced.
+Continuous integration helps detect problems before changes are merged. It automatically validates backend builds and tests, checks database functionality using PostgreSQL, and verifies frontend code quality and build output.
