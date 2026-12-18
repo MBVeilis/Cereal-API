@@ -12,7 +12,7 @@ The Vite development server proxies `/api` requests to `https://localhost:7260`,
 
 For a deployed frontend, set `VITE_API_BASE_URL` to the backend API base URL (for example, `https://api.example.com/api`) when building. The API must allow the deployed frontend's origin.
 
-Guest mode only uses the public cereal list/filter, detail, image, and database-health endpoints. Signing in enables create/update, delete, and CSV import. Credentials are sent to the backend for validation and are not stored in the frontend; JWTs are kept in tab-scoped `sessionStorage`.
+Guest mode only uses the public cereal list/filter, detail, image, and database-health endpoints. Signed-in permissions come from the JWT role claim: `User` can browse, `Editor` can create/update/delete cereals, and `Admin` can also import CSV and manage users. Credentials are sent to the backend for validation and are not stored in the frontend; JWTs are kept in tab-scoped `sessionStorage`.
 
 Styles are colocated with their UI components under `src/components/` and `src/features/`; `src/App.css` contains only the page-level layout.
 

@@ -13,6 +13,7 @@ describe('CerealManagerDialog', () => {
       <CerealManagerDialog
         cereals={[cerealFixture]}
         busy={false}
+        canImport
         onClose={vi.fn()}
         onAdd={vi.fn()}
         onEdit={vi.fn()}
@@ -31,6 +32,7 @@ describe('CerealManagerDialog', () => {
       <CerealManagerDialog
         cereals={[]}
         busy
+        canImport
         onClose={vi.fn()}
         onAdd={vi.fn()}
         onEdit={vi.fn()}

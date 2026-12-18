@@ -29,24 +29,28 @@ describe('App', () => {
     })
   })
 
-  it('lets guests browse public cereals and open cereal details', async () => {
+  it('lets guests view cereals without search or detail actions', async () => {
     const user = userEvent.setup()
     render(<App />)
 
     await user.click(screen.getByRole('button', { name: /Continue without logging in/ }))
 
-    expect(await screen.findByRole('button', { name: /Honey Oats/ })).toBeInTheDocument()
+    expect(await screen.findByText('Honey Oats')).toBeInTheDocument()
     expect(api.getCereals).toHaveBeenCalledWith()
     expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Sign in' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Manage cereals' })).not.toBeInTheDocument()
-
-    await user.click(screen.getByRole('button', { name: /Honey Oats/ }))
-    expect(await screen.findByRole('dialog', { name: 'Honey Oats' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Find my cereal/ })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Honey Oats/ })).not.toBeInTheDocument()
   })
 
   it('uses the saved JWT for the signed-in view and returns to login on sign out', async () => {
     const user = userEvent.setup()
-    sessionStorage.setItem('cereal-api-token', 'test-token')
+    const payload = btoa(JSON.stringify({
+      'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier': '1',
+      'http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name': 'admin',
+      'http://schemas.microsoft.com/ws/2008/06/identity/claims/role': 'Admin',
+    }))
+    sessionStorage.setItem('cereal-api-token', `header.${payload}.signature`)
     render(<App />)
 
     const header = within(screen.getByRole('banner'))

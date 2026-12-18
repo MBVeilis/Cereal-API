@@ -20,6 +20,15 @@
   box-shadow: 0 12px 25px #342f1e12;
 }
 
+.cereal-card--readonly {
+  cursor: default;
+}
+
+.cereal-card--readonly:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 .card-image {
   position: relative;
   display: grid;

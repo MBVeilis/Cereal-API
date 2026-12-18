@@ -5,6 +5,7 @@ import './CerealDialog.css'
 type CerealManagerDialogProps = {
   cereals: Cereal[]
   busy: boolean
+  canImport: boolean
   onClose: () => void
   onAdd: () => void
   onEdit: (cereal: Cereal) => void
@@ -16,6 +17,7 @@ type CerealManagerDialogProps = {
 export function CerealManagerDialog({
   cereals,
   busy,
+  canImport,
   onClose,
   onAdd,
   onEdit,
@@ -33,7 +35,7 @@ export function CerealManagerDialog({
         <div className="manager-toolbar">
           <span>{cereals.length} cereals in your collection</span>
           <div>
-            <button className="button button--outline" disabled={busy} onClick={onImport}>↻ Import CSV</button>
+            {canImport && <button className="button button--outline" disabled={busy} onClick={onImport}>↻ Import CSV</button>}
             <button className="button button--primary" onClick={onAdd}>＋ New cereal</button>
           </div>
         </div>
