@@ -5,12 +5,12 @@ import './CerealCard.css'
 type CerealCardProps = {
   cereal: Cereal
   index: number
-  onSelect: (cereal: Cereal) => void
+  onSelect?: (cereal: Cereal) => void
 }
 
 export function CerealCard({ cereal, index, onSelect }: CerealCardProps) {
-  return (
-    <button className="cereal-card" onClick={() => onSelect(cereal)}>
+  const content = (
+    <>
       <div className={`card-image card-image--${index % 4}`}>
         <span className="card-type">{cereal.type === 'H' ? 'HOT CEREAL' : 'COLD CEREAL'}</span>
         <CerealArtwork
@@ -19,7 +19,7 @@ export function CerealCard({ cereal, index, onSelect }: CerealCardProps) {
           className="card-artwork"
           loading="lazy"
         />
-        <span className="card-arrow" aria-hidden="true">↗</span>
+        {onSelect && <span className="card-arrow" aria-hidden="true">↗</span>}
       </div>
       <div className="card-copy">
         <div className="card-maker">{cereal.mfr}</div>
@@ -30,6 +30,16 @@ export function CerealCard({ cereal, index, onSelect }: CerealCardProps) {
           <span className="rating"><span aria-hidden="true">★</span> {cereal.rating.toFixed(1)}</span>
         </div>
       </div>
+    </>
+  )
+
+  if (!onSelect) {
+    return <article className="cereal-card cereal-card--readonly">{content}</article>
+  }
+
+  return (
+    <button className="cereal-card" onClick={() => onSelect(cereal)}>
+      {content}
     </button>
   )
 }

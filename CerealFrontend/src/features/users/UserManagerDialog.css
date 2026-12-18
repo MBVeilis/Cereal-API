@@ -1,0 +1,141 @@
+.modal--users {
+  width: min(100%, 760px);
+}
+
+.user-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  color: #7e8379;
+  font-size: 11px;
+}
+
+.role-badge {
+  display: inline-flex;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.role-badge--admin {
+  color: #7b3e32;
+  background: #f1ddd5;
+}
+
+.role-badge--editor {
+  color: #52673c;
+  background: #dde7c8;
+}
+
+.role-badge--user {
+  color: #6b6f66;
+  background: #ece9df;
+}
+
+.user-name {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.user-editor {
+  display: grid;
+  grid-template-columns: 1fr 140px 1fr;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #fbf9f2;
+}
+
+.user-editor h3 {
+  grid-column: 1 / -1;
+  margin: 0 0 2px;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+.user-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #6d7369;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.user-editor input,
+.user-editor select {
+  min-width: 0;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  padding: 0 10px;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.user-editor input:focus,
+.user-editor select:focus {
+  border-color: #7d9c7d;
+  box-shadow: 0 0 0 3px #7d9c7d1c;
+}
+
+.user-editor small {
+  display: block;
+  margin-top: -2px;
+  color: #97998f;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.user-editor-actions,
+.user-delete-confirm,
+.user-delete-confirm div {
+  display: flex;
+  gap: 8px;
+}
+
+.user-editor-actions {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}
+
+.user-delete-confirm {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  left: 28px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #e2d7ca;
+  border-radius: 7px;
+  background: #fffaf3;
+  box-shadow: 0 12px 30px rgb(66 51 35 / 14%);
+}
+
+.button--danger {
+  border: 0;
+  background: #a54f3d;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .user-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .user-editor-actions,
+  .user-editor h3 {
+    grid-column: 1;
+  }
+}

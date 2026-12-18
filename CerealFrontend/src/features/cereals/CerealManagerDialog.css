@@ -63,16 +63,28 @@ td {
 }
 
 .table-actions button {
-  padding: 0;
-  border: 0;
+  padding: 3px 6px;
+  border: 1px solid transparent;
+  border-radius: 4px;
   color: var(--green);
   background: transparent;
   font-size: 10px;
   font-weight: 700;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.table-actions button:hover:not(:disabled) {
+  border-color: rgb(91 112 79 / 24%);
+  background: rgb(91 112 79 / 5%);
 }
 
 .table-actions .delete-action {
   color: #b05744;
+}
+
+.table-actions .delete-action:hover:not(:disabled) {
+  border-color: rgb(176 87 68 / 24%);
+  background: rgb(176 87 68 / 5%);
 }
 
 @media (max-width: 600px) {

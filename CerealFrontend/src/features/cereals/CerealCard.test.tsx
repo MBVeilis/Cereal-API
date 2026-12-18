@@ -16,4 +16,11 @@ describe('CerealCard', () => {
     expect(screen.getByText('8g')).toBeInTheDocument()
     expect(onSelect).toHaveBeenCalledWith(cerealFixture)
   })
+
+  it('renders as read-only content without an action when no handler is provided', () => {
+    render(<CerealCard cereal={cerealFixture} index={0} />)
+
+    expect(screen.queryByRole('button', { name: /Honey Oats/ })).not.toBeInTheDocument()
+    expect(screen.getByText('Honey Oats')).toBeInTheDocument()
+  })
 })

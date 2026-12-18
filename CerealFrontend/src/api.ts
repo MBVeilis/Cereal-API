@@ -23,6 +23,28 @@ export type Cereal = {
 export type CerealInput = Omit<Cereal, 'id'> & { id: number }
 export type CerealFilters = Record<string, string>
 
+export type UserRole = 'Admin' | 'Editor' | 'User'
+
+export type ApiUser = {
+  id: number
+  username: string
+  role: UserRole
+  createdAt: string
+  updatedAt: string | null
+}
+
+export type CreateUserRequest = {
+  username: string
+  password: string
+  role: UserRole
+}
+
+export type UpdateUserRequest = {
+  username: string
+  role: UserRole
+  password?: string
+}
+
 type LoginResponse = {
   accessToken: string
   tokenType: string
@@ -60,6 +82,27 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ username, password }),
     }),
+
+  getUsers: (token: string) =>
+    request<ApiUser[]>('users', {}, token),
+
+  getUser: (id: number, token: string) =>
+    request<ApiUser>(`users/${id}`, {}, token),
+
+  createUser: (input: CreateUserRequest, token: string) =>
+    request<ApiUser>('users', {
+      method: 'POST',
+      body: JSON.stringify(input),
+    }, token),
+
+  updateUser: (id: number, input: UpdateUserRequest, token: string) =>
+    request<ApiUser>(`users/${id}`, {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    }, token),
+
+  deleteUser: (id: number, token: string) =>
+    request<void>(`users/${id}`, { method: 'DELETE' }, token),
 
   getCereals: (filters: CerealFilters = {}) => {
     const query = new URLSearchParams(filters).toString()

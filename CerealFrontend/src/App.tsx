@@ -8,8 +8,10 @@ import { CerealFilterPanel } from './features/cereals/CerealFilterPanel'
 import { CerealManagerDialog } from './features/cereals/CerealManagerDialog'
 import { ConfirmDeleteDialog } from './features/cereals/ConfirmDeleteDialog'
 import { ShelfArt } from './components/ShelfArt'
+import { UserManagerDialog } from './features/users/UserManagerDialog'
 import { emptyCereal } from './features/cereals/cerealFields'
 import { api, type Cereal, type CerealFilters, type CerealInput } from './api'
+import { decodeAuthSession, type AuthSession } from './auth'
 import './App.css'
 import './styles/ui.css'
 
@@ -23,6 +25,10 @@ function getErrorMessage(error: unknown) {
 
 function App() {
   const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY))
+  const [authSession, setAuthSession] = useState<AuthSession | null>(() => {
+    const savedToken = sessionStorage.getItem(TOKEN_KEY)
+    return savedToken ? decodeAuthSession(savedToken) : null
+  })
   const [guestMode, setGuestMode] = useState(false)
   const [cereals, setCereals] = useState<Cereal[]>([])
   const [allCereals, setAllCereals] = useState<Cereal[]>([])
@@ -33,6 +39,7 @@ function App() {
   const [health, setHealth] = useState<ConnectionStatus>('checking')
   const [searchName, setSearchName] = useState('')
   const [managerOpen, setManagerOpen] = useState(false)
+  const [usersOpen, setUsersOpen] = useState(false)
   const [editing, setEditing] = useState<CerealInput | null>(null)
   const [deletingCereal, setDeletingCereal] = useState<Cereal | null>(null)
   const [deleteError, setDeleteError] = useState('')
@@ -86,6 +93,7 @@ function App() {
   async function handleLogin(username: string, password: string) {
     const result = await api.login(username, password)
     sessionStorage.setItem(TOKEN_KEY, result.accessToken)
+    setAuthSession(decodeAuthSession(result.accessToken))
     setGuestMode(false)
     setLoading(true)
     setToken(result.accessToken)
@@ -102,6 +110,7 @@ function App() {
 
     sessionStorage.removeItem(TOKEN_KEY)
     setToken(null)
+    setAuthSession(null)
     setGuestMode(false)
     setCereals([])
     setAllCereals([])
@@ -109,6 +118,7 @@ function App() {
     setLoading(false)
     setSearchName('')
     setManagerOpen(false)
+    setUsersOpen(false)
     setEditing(null)
     setDeletingCereal(null)
     setDeleteError('')
@@ -150,7 +160,7 @@ function App() {
   }
 
   async function handleSaveCereal(cereal: CerealInput) {
-    if (!token) return
+    if (!token || !canManageCereals) return
     setBusy(true)
     setError('')
     try {
@@ -172,7 +182,7 @@ function App() {
   }
 
   async function confirmDeleteCereal() {
-    if (!token || !deletingCereal) return
+    if (!token || !canManageCereals || !deletingCereal) return
     setBusy(true)
     setDeleteError('')
     try {
@@ -188,7 +198,7 @@ function App() {
   }
 
   async function handleImportCereals() {
-    if (!token) return
+    if (!token || !isAdmin) return
     setBusy(true)
     setError('')
     try {
@@ -209,6 +219,10 @@ function App() {
       : cereals
   }, [cereals, searchName])
 
+  const isAdmin = authSession?.role === 'Admin'
+  const canManageCereals =
+    authSession?.role === 'Admin' || authSession?.role === 'Editor'
+
   if (!token && !guestMode) {
     return <LoginPage onLogin={handleLogin} onContinueAsGuest={handleContinueAsGuest} />
   }
@@ -219,11 +233,17 @@ function App() {
         <Brand />
         <nav className="topbar-actions" aria-label="Main actions">
           {guestMode && <span className="guest-badge">Browsing as guest</span>}
+          {token && authSession?.role && (
+            <span className={`role-badge role-badge--${authSession.role.toLowerCase()}`}>
+              {authSession.username || authSession.role} · {authSession.role}
+            </span>
+          )}
           <span className={`connection connection--${health}`}>
             <i />
             {health === 'connected' ? 'Shelf connected' : health === 'offline' ? 'Shelf offline' : 'Checking shelf'}
           </span>
-          {token && <button className="button button--outline" onClick={() => setManagerOpen(true)}>Manage cereals</button>}
+          {canManageCereals && <button className="button button--outline" onClick={() => setManagerOpen(true)}>Manage cereals</button>}
+          {isAdmin && <button className="button button--outline" onClick={() => setUsersOpen(true)}>Manage users</button>}
           <button className="account-action" onClick={handleLogout}>
             <span className="account-arrow" aria-hidden="true">{token ? '↗' : '→'}</span>
             <span>{token ? 'Sign out' : 'Sign in'}</span>
@@ -256,18 +276,20 @@ function App() {
               <span className="eyebrow">THE GOOD STUFF</span>
               <h2>Explore the pantry<span className="heading-period">.</span></h2>
             </div>
-            {token && (
-              <button className="button button--dark" onClick={() => setManagerOpen(true)}>
+            {canManageCereals && (
+              <button className="button button--primary" onClick={() => setManagerOpen(true)}>
                 <span aria-hidden="true">＋</span> Add a cereal
               </button>
             )}
           </div>
 
-          <CerealFilterPanel
-            allCereals={allCereals}
-            onSearch={handleSearch}
-            onClear={handleClearSearch}
-          />
+          {!guestMode && (
+            <CerealFilterPanel
+              allCereals={allCereals}
+              onSearch={handleSearch}
+              onClear={handleClearSearch}
+            />
+          )}
 
           {error && (
             <div className="alert" role="alert">
@@ -291,7 +313,12 @@ function App() {
           ) : visibleCereals.length ? (
             <div className="cereal-grid">
               {visibleCereals.map((cereal, index) => (
-                <CerealCard key={cereal.id} cereal={cereal} index={index} onSelect={openDetails} />
+                <CerealCard
+                  key={cereal.id}
+                  cereal={cereal}
+                  index={index}
+                  onSelect={guestMode ? undefined : openDetails}
+                />
               ))}
             </div>
           ) : (
@@ -314,6 +341,7 @@ function App() {
         <CerealManagerDialog
           cereals={allCereals}
           busy={busy}
+          canImport={isAdmin}
           onClose={() => setManagerOpen(false)}
           onAdd={() => startEditing()}
           onEdit={startEditing}
@@ -349,6 +377,14 @@ function App() {
             setDeleteError('')
           }}
           onConfirm={() => void confirmDeleteCereal()}
+        />
+      )}
+      {usersOpen && token && (
+        <UserManagerDialog
+          token={token}
+          currentUserId={authSession?.id ?? null}
+          onClose={() => setUsersOpen(false)}
+          onUpdated={() => void loadCereals()}
         />
       )}
     </div>
