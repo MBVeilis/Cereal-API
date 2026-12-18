@@ -143,6 +143,9 @@ Cereal-API/
 ├── CerealFrontend/
 │   ├── public/
 │   ├── src/
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
 │   ├── package.json
 │   ├── package-lock.json
 │   ├── tsconfig.json
@@ -154,12 +157,20 @@ Cereal-API/
 │   │   │   ├── CerealApiFactory.cs
 │   │   │   ├── CerealAuthorizationTests.cs
 │   │   │   ├── CerealImportAuthorizationTests.cs
+|   |   |   ├── JwtTestHelper.cs
 │   │   │   └── UserAuthorizationTests.cs
 │   │   ├── Repositories/
 │   │   │   ├── RepositoryTestBase.cs
 │   │   │   ├── CerealRepositoryTests.cs
 │   │   │   └── UserRepositoryTests.cs
-│   │   └── Unit test files
+|   |   ├── AuthControllerTests.cs
+|   |   ├── CerealControllerTests.cs
+|   |   ├── CerealImageServiceTests.cs
+|   |   ├── CerealImportServiceTests.cs
+|   |   ├── CerealParserTests.cs
+|   |   ├── CerealServiceTests.cs
+|   |   ├── UserControllerTests.cs
+│   │   └── UserServiceTests.cs
 │   ├── MSTestSettings.cs
 │   └── Cereal-API-Test.csproj
 │
